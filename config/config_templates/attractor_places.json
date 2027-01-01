@@ -1,0 +1,17 @@
+{
+  "_about": "Config for scripts/find_attractors.py: where to look for the position of each attractor in the Overture places.",
+  "config_version": "1.0.0",
+  "places_file": "data/places/places_hnd_2026-12-16.0_public.csv",
+  "obtained_from": "SDG11-HND-CITY-PLACES, output/2026-12-16.0/public (Overture Maps, release 2026-12-16.0)",
+  "poster_config": "config/poster_petals.json",
+  "candidates": "output/attractors/attractor_candidates.csv",
+  "bbox": [-87.35, 13.95, -87.05, 14.20],
+  "_bbox": "west, south, east, north",
+  "show": 5,
+  "same_spot_m": 150,
+  "_same_spot_m": "how many other places with the same words are this near: the shops of a mall carry its name",
+  "names": {
+    "US Embassy": {"any": ["embajada de los estados unidos", "embajada americana", "embassy of the united states", "us embassy", "u s embassy"], "type": "embassy|government"}
+  },
+  "_names": "add your own. any = ways to write it, without accents (keep the ñ); type = words expected in label_path, they only help to order the candidates. A name that is not in the places of poster_petals.json has to be added there too"
+}

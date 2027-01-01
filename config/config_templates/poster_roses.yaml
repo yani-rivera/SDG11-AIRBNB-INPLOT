@@ -1,0 +1,86 @@
+# Settings of scripts/poster_roses.py: one poster per building or per neighborhood, and the web pages.
+# The buildings, places, streets and cleaning rules are those of config/downstairs.yaml.
+output: output/roses
+
+building: &building          # --by building (the usual run): the places in each building, and those nearby
+  reach_m: 400               # nearby = up to this far along the streets; about 5 minutes on foot
+  footprints: data/places/footprints_{city}.geojson      # made by scripts/get_footprints.py
+  obtained_from: "Overture Maps, buildings theme, release 2026-12-16.0"
+  release: "2026-12-16.0"
+  own_outlines: catalogs/building_outlines_{city}.gpkg   # the ones you draw in QGIS; they come first. python scripts/building_outlines.py makes it
+  find_m: 3                  # the position of a building must be on its outline, or this near; else the outline is "not known"
+  min_outline_m2: 150        # a smaller one is a guard house or a roof, not a tower: "not known" too
+  beside_m: 5                # a place this near the wall counts too, unless it is inside another building
+  shared_points: count       # 8 or more places on one exact point of the building: count | leave_out. The table always says how many
+  folder: docs/roses
+  petal_px: 48               # on the web map: length of the longest petal, on the screen, at any zoom
+  web_title: "What Blooms Inside and Around"
+  title: "What Blooms Inside and Around {building}"
+  subtitle: "{inside:,} places with a digital presence in the building, and {near:,} more within {m} m along the streets"
+  subtitle_unknown: "{near:,} places with a digital presence within {m} m along the streets"      # its outline is not known
+
+inside:                      # --by inside: only the places in the building; the rest as in building
+  <<: *building
+  reach_m: null
+  folder: docs/roses_inside
+  web_title: "What Blooms Inside"
+  title: "What Blooms Inside {building}"
+  subtitle: "{n:,} places with a digital presence in this building"
+
+neighborhood:                # --by neighborhood: the places in each neighborhood of gis in config/poster_map.json
+  min_listings: 5            # only neighborhoods with at least this many listings, as in the other posters
+  folder: docs/roses_neighborhoods
+  petal_m: 14                # on the web map: petal length for 1 place, in metres; it grows with the square root
+  web_title: "What Blooms in the Neighborhoods"
+  title: "What Blooms in {building}"
+  subtitle: "{n:,} places with a digital presence in this neighborhood"
+
+around:                      # --by around: only the places near each building, as in What's Downstairs
+  reach_m: 400               # along the streets; about 5 minutes on foot
+  folder: docs/roses_around
+  petal_m: 20
+  web_title: "What Blooms Around"
+  title: "What Blooms Around {building}"
+  subtitle: "{n:,} places with a digital presence within {m} m, measured along the streets"
+
+wheel:                       # radii, as a share of the whole wheel
+  hole: 0.10
+  first_ring: 0.46           # outer edge of level 1; the other levels share the rest
+  lighter_by_level: 0.13     # each level outwards is this much lighter
+
+price:                       # the median price of a night, under the title of the posters
+  show: true
+  type: Apartment            # as in the other posters
+  on_web: false              # the posters of the web page have no price, until you decide to publish prices
+
+move:                        # a category that Overture has in another group: {category: group}
+  pizza_delivery_service: food_and_drink
+  food_delivery_service: food_and_drink
+
+page:                        # inches
+  dpi: 150                   # 300 for print
+  wheel_in: 9.4              # diameter for the building with the most places; the others are smaller, on the same scale
+  examples: 3                # commonest categories named beside each group
+
+web:
+  poster_width_px: 1400
+  extra_streets: [motorway, trunk, primary, secondary, tertiary]    # besides the streets within reach
+
+# Level 1 of the category path. The order is the order around the wheel, clockwise from the top.
+groups:
+  food_and_drink: {name: "Food and drink", color: "#C4983C"}
+  shopping: {name: "Shopping", color: "#CF5B38"}
+  sports_and_recreation: {name: "Sports and recreation", color: "#569648"}
+  health_care: {name: "Health care", color: "#C2417C"}
+  travel_and_transportation: {name: "Travel and transportation", color: "#3E8FC4"}
+  arts_and_entertainment: {name: "Arts and entertainment", color: "#8A56B0"}
+  lifestyle_services: {name: "Lifestyle services", color: "#E08BA3"}
+  education: {name: "Education", color: "#2B9C93"}
+  community_and_government: {name: "Community and government", color: "#6F7D35"}
+  cultural_and_historic: {name: "Cultural and historic", color: "#93562B"}
+  geographic_entities: {name: "Geographic entities", color: "#79AE98"}
+  lodging: {name: "Lodging", color: "#DF8A1F"}
+  services_and_business: {name: "Services and business", color: "#2F4A86"}
+  other: {name: "No category", color: "#8C8C8C"}      # empty path, or a level 1 that is not in this list
+
+languages: {es: config/languages/roses_es.yaml}

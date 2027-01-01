@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT__; style-src __STYLE__; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>What Blooms Around</title>
+<style>
+:root{--ink:#191919;--paper:#fbfaf7;--grey:#5f5f5f;--line:#ddd8cc}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);display:grid;grid-template-columns:1fr 400px;height:100dvh}
+#map{position:relative;overflow:hidden;min-height:0;min-width:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+button,.link{font:inherit;min-width:44px;min-height:44px;border:1px solid #bdb8ab;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer;padding:0 12px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+aside{overflow:auto;padding:20px;border-left:1px solid var(--line);min-height:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}.place{font-size:12.5px;font-weight:700;color:var(--grey);text-transform:uppercase;margin:4px 0}
+h1{font-size:28px;line-height:1.1;margin:0 0 6px}h2{font-size:21px;margin:16px 0 0}p{margin:4px 0 8px}.note{color:var(--grey);font-size:14px}
+#pick{min-height:3em;font-weight:600}svg{display:block;width:100%;max-width:340px;margin:4px auto}svg path{cursor:pointer}
+ul{list-style:none;margin:8px 0;padding:0}.k{display:flex;gap:9px;align-items:center;padding:4px 0}.k i{width:14px;height:14px;border-radius:3px;flex:none}.k b{margin-left:auto}.k .in{margin-left:auto;color:var(--grey);font-size:14px}.k .tot{margin-left:0;min-width:34px;text-align:right}
+#list button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:6px}#list button[aria-pressed=true]{background:var(--ink);color:#fff}
+[hidden]{display:none!important}.link{display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0}#lang{flex:none}#other{margin:4px 0 12px}#logo{height:52px;display:block;margin:14px 0 4px}
+#cite{overflow-wrap:anywhere}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:50dvh 1fr}aside{border-left:0;border-top:1px solid var(--line);padding:14px 16px}h1{font-size:24px}}
+</style></head><body>
+<div id="map"><canvas id="cv" role="img"></canvas><div id="zoom"><button id="in">+</button><button id="out">−</button><button id="all"></button></div></div>
+<aside><div class="top"><div><p class="place" id="place"></p><h1 id="title"></h1></div><button id="lang"></button></div>
+<p class="note" id="lead"></p><a class="link" id="other" hidden></a><section id="info" aria-live="polite"></section>
+<details id="blds" open><summary></summary><div id="list"></div></details>
+<details><summary id="readS"></summary><p class="note" id="read"></p><ul id="legend"></ul></details>
+<details><summary id="citeS"></summary><p class="note" id="cite"></p></details>
+<details><summary id="srcS"></summary><p class="note" id="src"></p></details>
+<img id="logo" alt=""><p class="note" id="who"></p></aside>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id),G=D.groups,N=G.length,GI=new Map(G.map((g,i)=>[g.id,i]));
+const TX={en:{other:"Español",all:"All",lead:"{b} buildings, and the places within {m} m of each one, measured along the streets. It is their digital presence (Overture Maps), not every business in the area. Tap a rose or a name.",blds:"Buildings",read:"How to read it",cite:"How to cite",src:"Sources and limits",n:"{n} places within {m} m",pick:"Touch the wheel to read each category.",poster:"See the poster",
+ how:"On the map, each petal is one group and always points the same way. Its area grows with the number of places, on the same scale for every building. In the wheel, each ring is one level of category, from general to specific, and the angle is the number of places.",
+ limits:"This is the digital presence of businesses, as recorded in Overture Maps, not every business in the area. New ones may not appear yet, and others may have closed. It shows distances only: always take precautions and plan ahead.",map:"Map of the buildings with one rose each. The same buildings are in the list.",zin:"Zoom in",zout:"Zoom out"},
+es:{other:"English",all:"Todo",lead:"{b} edificios, y los lugares a {m} m o menos de cada uno, medidos por las calles. Es su presencia digital (Overture Maps), no todos los negocios de la zona. Toque una rosa o un nombre.",blds:"Edificios",read:"Cómo leerlo",cite:"Cómo citar",src:"Fuentes y límites",n:"{n} lugares a {m} m o menos",pick:"Toque la rueda para leer cada categoría.",poster:"Ver el póster",
+ how:"En el mapa, cada pétalo es un grupo y siempre apunta al mismo lado. Su área crece con el número de lugares, en la misma escala para todos los edificios. En la rueda, cada anillo es un nivel de categoría, de lo general a lo específico, y el ángulo es el número de lugares.",
+ limits:"Es la presencia digital de los negocios, según Overture Maps, no todos los negocios de la zona. Los nuevos quizá aún no aparecen, y otros pueden haber cerrado. Muestra solo distancias: tome siempre precauciones y planifique con anticipación.",map:"Mapa de los edificios, con una rosa cada uno. Los mismos edificios están en la lista.",zin:"Acercar",zout:"Alejar"}};
+let L=(navigator.language||"en").startsWith("es")?"es":"en";if(!D.names[L])L=Object.keys(D.names)[0];
+const t=(k,o={})=>TX[L][k].replace(/\{(\w)\}/g,(_,x)=>o[x]),cat=k=>D.names[L][k]||k,num=n=>n.toLocaleString("en-US");
+if(D.mode==="neighborhood"){Object.assign(TX.en,{lead:"{b} neighborhoods, and the places listed in each one. It is their digital presence (Overture Maps), not every business in the area. Tap a rose or a name.",blds:"Neighborhoods",n:"{n} places listed in this neighborhood",map:"Map of the neighborhoods with one rose each. The same neighborhoods are in the list.",limits:"This is the digital presence of businesses, as recorded in Overture Maps, not every business in the area. New ones may not appear yet, and others may have closed. A bigger neighborhood has room for more places."});
+Object.assign(TX.es,{lead:"{b} colonias, y los lugares registrados en cada una. Es su presencia digital (Overture Maps), no todos los negocios de la zona. Toque una rosa o un nombre.",blds:"Colonias",n:"{n} lugares registrados en esta colonia",map:"Mapa de las colonias, con una rosa cada una. Las mismas colonias están en la lista.",limits:"Es la presencia digital de los negocios, según Overture Maps, no todos los negocios de la zona. Los nuevos quizá aún no aparecen, y otros pueden haber cerrado. En una colonia más grande caben más lugares."});
+for(const l of["en","es"])TX[l].how=TX[l].how.replace("every building","every neighborhood").replace("todos los edificios","todas las colonias")}
+if(D.mode==="building"){Object.assign(TX.en,{lead:"{b} buildings: the places in each one, and those within {m} m along the streets. It is their digital presence (Overture Maps), not every business in the area. Tap a rose or a name.",n:"{i} places in the building, and {r} more within {m} m along the streets",unknown:"{r} places within {m} m along the streets. The outline of this building is not known yet, so its own places are counted with the nearby ones.",
+ how:"On the map, each petal is one group and always points the same way. Its area grows with the number of places, on the same scale for every building: the strong colour is what is in the building, the light colour what is nearby. In the wheel, each ring is one level of category, from general to specific, and the angle is the number of places, in the building and nearby together.",
+ limits:`This is the digital presence of businesses, as recorded in Overture Maps, not every business in the area. New ones may not appear yet, and others may have closed. In the building = its point is on the outline or within ${D.beside} m of the wall (dots with a dark edge). A point does not say the floor. It shows distances only: always take precautions and plan ahead.`});
+Object.assign(TX.es,{lead:"{b} edificios: los lugares en cada uno, y los que están a {m} m o menos por las calles. Es su presencia digital (Overture Maps), no todos los negocios de la zona. Toque una rosa o un nombre.",n:"{i} lugares en el edificio, y {r} más a {m} m o menos por las calles",unknown:"{r} lugares a {m} m o menos por las calles. Aún no se conoce el contorno de este edificio, así que sus propios lugares se cuentan con los cercanos.",
+ how:"En el mapa, cada pétalo es un grupo y siempre apunta al mismo lado. Su área crece con el número de lugares, en la misma escala para todos los edificios: el color fuerte es lo que hay en el edificio, el color claro lo que hay cerca. En la rueda, cada anillo es un nivel de categoría, de lo general a lo específico, y el ángulo es el número de lugares, en el edificio y cerca, juntos.",
+ limits:`Es la presencia digital de los negocios, según Overture Maps, no todos los negocios de la zona. Los nuevos quizá aún no aparecen, y otros pueden haber cerrado. En el edificio = su punto está en el contorno o a ${D.beside} m o menos de la pared (puntos con borde oscuro). El punto no dice el piso. Muestra solo distancias: tome siempre precauciones y planifique con anticipación.`})}
+if(D.mode==="inside"){Object.assign(TX.en,{lead:"{b} buildings, and the places listed in each one. It is their digital presence (Overture Maps), not every business in the area. Tap a rose or a name.",n:"{n} places listed in this building",limits:`This is the digital presence of businesses, as recorded in Overture Maps, not every business in the area. New ones may not appear yet, and others may have closed. A place counts when its point is inside the building or within ${D.beside} m of its wall. A point does not say the floor.`});
+Object.assign(TX.es,{lead:"{b} edificios, y los lugares registrados en cada uno. Es su presencia digital (Overture Maps), no todos los negocios de la zona. Toque una rosa o un nombre.",n:"{n} lugares registrados en este edificio",limits:`Es la presencia digital de los negocios, según Overture Maps, no todos los negocios de la zona. Los nuevos quizá aún no aparecen, y otros pueden haber cerrado. Un lugar cuenta cuando su punto está dentro del edificio o a ${D.beside} m o menos de su pared. El punto no dice el piso.`})}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const B=[...D.buildings].sort((a,b)=>b.tree[0]-a.tree[0]);for(const b of B)b.n=G.map(g=>b.tree[1][g.id]?.[0]||0);
+const path=lines=>{const p=new Path2D();for(const l of lines)for(let i=0;i<l.length;i+=2)i?p.lineTo(l[i],l[i+1]):p.moveTo(l[0],l[1]);return p};
+const near=path(D.close),main=path(D.main),reach=path(B.flatMap(b=>b.streets));for(const b of B){b.path=path(b.streets);b.body=path(b.shape)}
+
+/* the map, in metres with y up; k = pixels in a metre */
+const cv=$("cv"),c=cv.getContext("2d");let W=0,H=0,k=1,ox=0,oy=0,k0=1,sel=null;
+function draw(){const d=devicePixelRatio||1,go=()=>c.setTransform(d*k,0,0,-d*k,d*ox,d*oy);c.setTransform(d,0,0,d,0,0);c.fillStyle="#f3f1ea";c.fillRect(0,0,W,H);go();c.lineCap="round";c.lineJoin="round";
+ const st=(p,col,w)=>{c.strokeStyle=col;c.lineWidth=w/k;p?c.stroke(p):c.stroke()};st(reach,"#dfdbd0",1);if(k>.25)st(near,"#d8d3c7",1.4);st(main,"#cfcabd",1.8);
+ for(const b of B){c.globalAlpha=D.mode!=="neighborhood"?1:b===sel?.45:.22;c.fillStyle="#c9b6e8";c.fill(b.body);c.globalAlpha=1;st(b.body,D.mode!=="neighborhood"||b===sel?"#191919":"#a99bc4",1)}
+ if(sel){st(sel.path,"#c9b6e8",Math.max(3,k*9));c.fillStyle="#c9b6e8";c.fill(sel.body);st(sel.body,"#191919",1.4);for(const[x,y,g,w]of sel.dots){c.beginPath();c.arc(x,y,D.mode==="inside"?5/k:D.mode==="building"?Math.max(2.6/k,3):Math.max(2.6/k,4),0,7);c.fillStyle=G[g].color;c.fill();if(w&&D.mode==="building")st("","#191919",1)}}
+ for(const b of[...B].reverse())if(b!==sel)rose(b,sel?.35:1);if(sel&&!sel.shape.length)rose(sel,1);
+ c.setTransform(d,0,0,d,0,0);c.textAlign="center";const used=[];
+ const label=(s,at,dy,bold,must)=>{const x=at[0]*k+ox,y=oy-at[1]*k+dy;c.font=`${bold?"700 14":"400 12.5"}px Inter,"Helvetica Neue",Arial,sans-serif`;const w=c.measureText(s).width/2+3,q=[x-w,y-13,x+w,y+4];
+  if(!must&&used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]))return;used.push(q);c.lineWidth=4;c.strokeStyle="#fff";c.strokeText(s,x,y);c.fillStyle="#191919";c.fillText(s,x,y)};
+ if(sel)label(sel.name,sel.at,below(sel),1,1);for(const b of B)if(b!==sel)label(b.name,b.at,below(b),1);
+ for(const m of D.marks){const x=m.at[0]*k+ox,y=oy-m.at[1]*k;c.beginPath();for(let i=0;i<10;i++){const r=i%2?3.4:8,a=i*Math.PI/5;c.lineTo(x+r*Math.sin(a),y-r*Math.cos(a))}c.closePath();c.fillStyle="#fff";c.strokeStyle="#191919";c.lineWidth=1.3;c.fill();c.stroke();label(m.name,m.at,-12,0)}}
+const TOP=Math.max(1,...B.flatMap(b=>b.n)),long=n=>D.petal_px?D.petal_px*Math.sqrt(n/TOP)/k:D.petal*Math.sqrt(n);      /* petal_px: the same size on the screen at any zoom */
+const below=b=>{if(!D.petal_px)return 20;const y=b.shape.flat().filter((_,i)=>i%2),wall=(b.at[1]-y.reduce((a,v)=>Math.min(a,v),b.at[1]))*k,petal=b===sel?0:Math.max(...b.n.map((n,i)=>-long(n)*k*Math.cos(i*2*Math.PI/N)));return Math.max(6,wall,petal)+16};
+function rose(b,alpha){const s=2*Math.PI/N,[x,y]=b.at;c.globalAlpha=alpha;const leaf=(n,i,col)=>{const m=Math.PI/2-i*s;c.beginPath();c.moveTo(x,y);c.arc(x,y,long(n),m-s/2,m+s/2);c.closePath();c.fillStyle="#fff";c.fill();c.globalAlpha=alpha*col;c.fillStyle=G[i].color;c.fill();c.globalAlpha=alpha;c.strokeStyle="#fff";c.lineWidth=.6/k;c.stroke()};
+ b.n.forEach((n,i)=>{if(!n)return;const w=b.inside.length?b.inside[i]:n;if(n>w)leaf(n,i,.42);if(w)leaf(w,i,1)});
+ c.fillStyle="#191919";const q=Math.max(3/k,5);c.fillRect(x-q,y-q,2*q,2*q);c.globalAlpha=1}
+let q=0;const redraw=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};
+function view(x,y,w,h){k=Math.min(W/w,H/h);ox=W/2-x*k;oy=H/2+y*k;redraw()}
+const fit=()=>{view(D.size[0]/2,D.size[1]/2,D.size[0],D.size[1]);k0=k};
+function size(){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1,was=W,mx=(W/2-ox)/k,my=(oy-H/2)/k;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(was){ox=W/2-mx*k;oy=H/2+my*k;redraw()}else fit()}
+function zoom(f,x=W/2,y=H/2){const n=Math.min(Math.max(k*f,k0*.7),6);f=n/k;ox=x-(x-ox)*f;oy=y-(y-oy)*f;k=n;redraw()}
+$("in").onclick=()=>zoom(1.6);$("out").onclick=()=>zoom(1/1.6);$("all").onclick=()=>{choose(null);fit()};
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)},{passive:false});
+const P=new Map();let moved=0;const span=()=>{const[a,b]=[...P.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+cv.onpointerdown=e=>{if(!P.size)moved=0;cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY])};
+cv.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const b=[e.offsetX,e.offsetY];if(P.size===1){moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);ox+=b[0]-a[0];oy+=b[1]-a[1];P.set(e.pointerId,b);redraw()}
+ else if(P.size===2){moved=99;const s=span();P.set(e.pointerId,b);const[u,v]=[...P.values()];if(s>0)zoom(span()/s,(u[0]+v[0])/2,(u[1]+v[1])/2)}};
+cv.onpointerup=e=>{const one=P.size===1;P.delete(e.pointerId);if(!one||moved>=8)return;const mx=(e.offsetX-ox)/k,my=(oy-e.offsetY)/k;let hit=null,best=Math.max(30/k,60);for(const b of B){const d=Math.hypot(b.at[0]-mx,b.at[1]-my);if(d<best){best=d;hit=b}}if(D.mode==="neighborhood"){c.setTransform(1,0,0,1,0,0);hit=B.find(b=>c.isPointInPath(b.body,mx,my))||null}choose(hit)};
+cv.onpointercancel=e=>P.delete(e.pointerId);
+
+/* the panel */
+function choose(b,move){sel=b;panel();if(b&&move&&D.reach)view(b.at[0],b.at[1],D.reach*2.5,D.reach*2.5);else if(b&&move){let s=b.shape.flat(),X=s.filter((_,i)=>i%2===0),Y=s.filter((_,i)=>i%2);if(s.length){const lo=v=>v.reduce((a,q)=>Math.min(a,q)),hi=v=>v.reduce((a,q)=>Math.max(a,q)),x=lo(X),y=lo(Y),w=hi(X)-x,h=hi(Y)-y;view(x+w/2,y+h/2,w*1.5+30,h*1.5+30)}};redraw()}
+function depth(n){const v=Object.values(n[1]);return v.length?1+Math.max(...v.map(depth)):0}const LEVELS=Math.max(...B.map(b=>depth(b.tree)));
+function wheel(b,out){const S="http://www.w3.org/2000/svg",svg=document.createElementNS(S,"svg"),R=150,w=D.wheel,step=(1-w.first_ring)/Math.max(LEVELS-1,1),edge=[w.hole];for(let i=0;i<LEVELS;i++)edge.push(w.first_ring+step*i);
+ svg.setAttribute("viewBox","-152 -152 304 304");svg.setAttribute("role","img");svg.setAttribute("aria-label",b.name);
+ (function ring(n,a,trail){const lv=trail.length,kids=Object.entries(n[1]).sort((x,y)=>lv?y[1][0]-x[1][0]:GI.get(x[0])-GI.get(y[0]));
+  for(const[id,kid]of kids){const way=[...trail,id],z=a+2*Math.PI*kid[0]/b.tree[0],e=document.createElementNS(S,"path"),r0=edge[lv]*R,r1=edge[lv+1]*R,z1=Math.min(z,a+2*Math.PI-.0005),big=z1-a>Math.PI?1:0,pt=(r,x)=>`${(r*Math.sin(x)).toFixed(2)} ${(-r*Math.cos(x)).toFixed(2)}`;
+   e.setAttribute("d",`M${pt(r0,a)}L${pt(r1,a)}A${r1} ${r1} 0 ${big} 1 ${pt(r1,z1)}L${pt(r0,z1)}A${r0} ${r0} 0 ${big} 0 ${pt(r0,a)}Z`);e.setAttribute("fill",G[GI.get(way[0])].color);e.setAttribute("fill-opacity",Math.max(.25,1-lv*w.lighter_by_level).toFixed(2));e.setAttribute("stroke","#fbfaf7");e.setAttribute("stroke-width",lv?.4:1.2);
+   const say=()=>{out.textContent=`${way.map(cat).join(" › ")}: ${num(kid[0])}`};e.onclick=say;e.onpointerenter=say;svg.append(e);ring(kid,a,way);a=z}})(b.tree,0,[]);return svg}
+function key(i,n){const li=el("li",undefined,"k"),s=el("i");s.style.background=G[i].color;li.append(s,el("span",cat(G[i].id)));if(n!==undefined)li.append(el("b",num(n)));return li}
+function panel(){const o=$("info");o.replaceChildren();for(const x of $("list").children)x.setAttribute("aria-pressed",x.b===sel);$("blds").open=!sel;if(!sel)return;
+ o.append(el("h2",sel.name),el("p",t(sel.known?"n":"unknown",{n:num(sel.tree[0]),m:D.reach,i:num(sel.inside.reduce((a,v)=>a+v,0)),r:num(sel.tree[0]-sel.inside.reduce((a,v)=>a+v,0))}),"note"));if(sel.tree[0]){const out=el("p",t("pick"),"note");out.id="pick";o.append(wheel(sel,out),out)}
+ const u=el("ul");sel.n.map((v,i)=>[v,i]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).forEach(v=>{const li=key(v[1],v[0]);if(sel.inside.length){const w=el("span",`${num(sel.inside[v[1]])} ${L==="es"?"adentro":"inside"}`,"in");li.insertBefore(w,li.lastChild);li.lastChild.className="tot"}u.append(li)});o.append(u);
+ if(!sel.poster)return;const a=el("a",t("poster"),"link");a.href=sel.poster[L];a.target="_blank";a.rel="noopener noreferrer";o.append(a,el("p",""))}
+function texts(){const f=D.foot[L];document.documentElement.lang=L;document.title=f.title;$("title").textContent=f.title;$("place").textContent=f.place;$("lead").textContent=t("lead",{b:B.length,m:D.reach});
+ $("lang").textContent=t("other");$("lang").hidden=Object.keys(D.names).length<2;$("all").textContent=t("all");$("in").setAttribute("aria-label",t("zin"));$("out").setAttribute("aria-label",t("zout"));cv.setAttribute("aria-label",t("map"));
+ if(D.other){$("other").hidden=false;$("other").href=D.other;$("other").textContent=D.mode!=="neighborhood"?(L==="es"?"Ver por colonia":"See by neighborhood"):(L==="es"?"Ver por edificio":"See by building")}
+ $("blds").firstElementChild.textContent=t("blds");$("readS").textContent=t("read");$("citeS").textContent=t("cite");$("srcS").textContent=t("src");$("read").textContent=t("how");$("cite").textContent=f.cite;$("src").textContent=`${f.sources} ${t("limits")}`;$("who").textContent=f.who;
+ $("legend").replaceChildren(...G.map((g,i)=>key(i)));$("list").replaceChildren(...B.map(b=>{const x=el("button");x.b=b;x.append(el("span",b.name),el("b",num(b.tree[0])));x.onclick=()=>{choose(b,1);document.querySelector("aside").scrollTop=0};return x}));panel()}
+$("lang").onclick=()=>{L=L==="en"?"es":"en";texts()};if(D.logo)$("logo").src=D.logo;else $("logo").hidden=true;
+texts();new ResizeObserver(size).observe(cv.parentElement);
+</script></body></html>

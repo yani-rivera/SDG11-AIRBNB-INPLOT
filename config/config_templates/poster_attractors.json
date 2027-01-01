@@ -1,0 +1,47 @@
+{
+  "_about": "Config for scripts/poster_attractors.py: the places of Overture that attract guests, and where the Airbnb apartments are. GIS, style, months, exclusions and signature come from poster_map.json; Spanish texts from config/languages/es.json, poster_attractors.",
+  "config_version": "1.1.0",
+  "poster_config": "config/poster_map.json",
+  "places_file": "data/places/places_hnd_2026-12-16.0_public.csv",
+  "obtained_from": "SDG11-HND-CITY-PLACES, output/2026-12-16.0/public",
+  "places_source": "Overture Maps 2026-12-16.0 (Meta, Foursquare, Microsoft and others)",
+  "type": "Apartment",
+  "groups": {
+    "eat": {"color": "#D9632A", "patterns": ["restaurant", "casual_eatery > (?:fast_food|sandwich|food_truck)", "food_truck", "coffee_shop", "> cafe", "bakery", "donut", "dessert", "ice_cream", "cupcake", "> (?:bar|pub|lounge|wine_bar|beer_bar|irish_pub|cocktail_bar|sports_bar|brewery|gastropub)$"]},
+    "daily": {"color": "#2A6FBF", "patterns": ["grocery", "convenience_store", "> market$", "supermarket", "butcher", "produce_store", "warehouse_club", "> pharmacy$", "bank_or_credit_union", "> bank$", "> atm$", "money_transfer", "laundr", "dry_clean", "> gym$", "yoga", "pilates"]},
+    "health": {"color": "#1E8F73", "patterns": ["^health_care"]}
+  },
+  "_groups": "the same patterns as SDG11-TGU-DOWNSTAIRS, on label_path; the first group that matches wins: that is why a pharmacy is in daily, not in health. If you change the patterns, change labels.includes too, here and in es.json",
+  "default_point_min": 8,
+  "_default_point_min": "this many places on one exact point = a default location, left out",
+  "duplicate_m": 100,
+  "hexagon_m": 300,
+  "classes": [1, 3, 6, 11, 21, 51],
+  "colours": ["#E9E1F0", "#CDBADF", "#AC8CCB", "#8760B2", "#643D93", "#40216B"],
+  "near_m": 800,
+  "random_points": 400,
+  "table_rows": 10,
+  "min_building": 5,
+  "short_names": ["Colonia ", "Residencial "],
+  "size_in": [24, 27],
+  "labels": {
+    "title": "Where the City Comes Alive, Airbnb",
+    "subtitle": "{n} places to eat, shop and get care, and the buildings where guests stay, {period}",
+    "how_to_read": "Darker hexagon = more places. Black square = a building with Airbnb apartments. Star = a landmark.",
+    "legend": "Places in a hexagon {m} m wide",
+    "groups": {"eat": "Eat and drink", "daily": "Daily needs", "health": "Health care"},
+    "includes": {
+      "eat": "Restaurants, fast food, food trucks, cafés, bakeries, desserts and ice cream, bars.",
+      "daily": "Supermarkets, corner shops and markets, butchers, pharmacies, banks and ATMs, money transfers, laundries, gyms and yoga.",
+      "health": "Doctors, dentists, clinics, hospitals, laboratories and other health services. Pharmacies are in daily needs."
+    },
+    "count": "{n} places",
+    "conclusion": "Half of the apartments have more than {apartments} places less than {m} m away, among what is visible online. Half of the ordinary points of these neighborhoods, more than {ordinary}.",
+    "table": "How much is there around the apartments?",
+    "table_note": "Places less than {m} m away in a straight line, for the typical apartment of the {rows} neighborhoods with most apartments. Each column is its own median, so they may not add up to All.",
+    "neighborhood": "Neighborhood", "apartments": "Apartments", "all": "All",
+    "limits": "Only listings offered online for the dates searched, and only the digital presence of businesses (Overture Maps), not every one in the area: there may be more of both. A neighborhood that looks empty may only be less visible. {default} places that share a default point with others were left out. Straight line, not by road, and near does not mean easy to walk. {off} apartments have no known place. Ordinary points: {random}, at random inside the neighborhoods with apartments.",
+    "missing": "Buildings without an exact position are not drawn: {names}."
+  },
+  "output": {"stem": "poster_{city}_{period}_attractors"}
+}

@@ -1,0 +1,64 @@
+# Settings of scripts/run_downstairs.py and scripts/rate.py: what is within reach of the buildings. Paths can be relative to the project folder or absolute.
+inputs:
+  places:
+    path: data/places/places_hnd_2026-12-16.0_public.csv
+    obtained_from: "SDG11-HND-CITY-PLACES v0.1.0, output/2026-12-16.0/public (Overture Maps release 2026-12-16.0)"
+    confidence_from: 0.5     # what that file calls counted; only written in the note
+buildings:                   # the checked positions of data/input/{city}/building_points.csv, the same for every poster
+  min_listings: 5
+  complexes: false           # true = also groups of low buildings (kind = complex)
+output: output/downstairs
+
+cities:                      # what changes from one city to another
+  TGU:
+    network:
+      # folder with overview.geojson (main streets) and chunks/ (all other streets); both are needed
+      path: path/to/your/streets/TGU
+      obtained_from: "SDG9-HND-NETWORKS, site/data/TGU (OpenStreetMap)"
+    bbox: [-87.2135, 14.0685, -87.1500, 14.1105]     # west, south, east, north: the study area
+    short_names: {}     # on the map; "Torre " is always left out
+    keep_points: []          # real malls among the shared points, in quotes: ["14.08258,-87.16737"]. python scripts/shared_points.py lists
+                             # them with a link. It counts for every poster with places
+    landmarks:               # only names on the map, they do not count; the malls are in config/malls.yaml. place = its exact name in the Overture places;
+                             # focus = its name in catalogs/focus_points.csv, used when it is checked (lat and lon are for when it is not), filled in with scripts/find_attractors.py
+      US Embassy: {focus: US Embassy, lat: 14.10306, lon: -87.19, source: "Wikipedia, Embassy of the United States, Tegucigalpa"}
+
+area:
+  metric_crs: 32616          # UTM 16N, metres
+  margin_deg: 0.012          # also read places this far outside the study area
+
+cleaning:
+  default_point_min: 8     # this many places on one exact point = a default location, left out
+  duplicate_m: 100         # same name and column within this distance = one place
+  snap_max_m: 120          # places farther than this from any street are left out
+
+reach_m: [400, 800]        # along the streets; about 5 and 10 minutes on foot
+baseline: {points: 400, seed: 7}
+
+# Table columns: patterns (regular expressions) matched against label_path. First match wins.
+columns:
+  Restaurants: ['restaurant', 'casual_eatery > (?:fast_food|sandwich|food_truck)', 'food_truck']
+  "Coffee & bakery": ['coffee_shop', '> cafe(?! > internet_cafe)', 'bakery', 'donut', 'dessert', 'ice_cream', 'cupcake']
+  Bars: ['> (?:bar|pub|lounge|wine_bar|beer_bar|irish_pub|cocktail_bar|sports_bar|brewery|gastropub)$']
+  "Food shops": ['grocery', 'convenience_store', '> market$', 'supermarket', 'butcher', 'produce_store', 'warehouse_club']
+  Pharmacies: ['> pharmacy$']
+  # Banks are left out: of 45 banks and cooperatives in the directories of three malls, Overture clearly has one (29 Dec 2026)
+  Laundry: ['laundr', 'dry_clean']
+  Gyms: ['> gym$', 'yoga', 'pilates']
+  "Health care": ['^health_care']
+
+# Map colours: three groups at most, so they stay distinguishable (checked for colour blindness).
+groups:
+  Eat and drink: {columns: [Restaurants, "Coffee & bakery", Bars], color: "#f47230"}
+  Daily needs: {columns: ["Food shops", Pharmacies, Laundry, Gyms], color: "#257de0"}
+  Health care: {columns: ["Health care"], color: "#00b894"}
+
+poster:                      # author, ORCID and logo come from config/poster_map.json
+  title: "What’s Downstairs"
+  subtitle: "What guests find within reach of {n} Airbnb buildings in Tegucigalpa, measured along the streets"
+  sources: "Airbnb: search pages gathered by hand, 2026. Places: Overture Maps 2026-12-16.0 (Meta, Foursquare, Microsoft and others). Streets: © OpenStreetMap contributors, via SDG9-HND-NETWORKS."
+  dpi: 150                 # 300 for print
+  fonts: [Inter, Helvetica Neue, Arial, DejaVu Sans]   # the first one installed is used
+  background: "#fbfaf7"
+  map_background: "#f3f1ea"
+  reach_colors: ["#7a56b8", "#c9b6e8"]

@@ -1,0 +1,617 @@
+# Spanish texts of the roses. texts: the left side is the English of the code, do not change it.
+# categories: the left side is the Overture category. One that is missing stays in English and the Terminal names it.
+building:
+  web_title: "Lo que florece adentro y alrededor"
+  title: "Lo que florece adentro y alrededor de {building}"
+  subtitle: "{inside:,} lugares con presencia digital en el edificio, y {near:,} más a {m} m o menos por las calles"
+  subtitle_unknown: "{near:,} lugares con presencia digital a {m} m o menos por las calles"
+inside:
+  web_title: "Lo que florece adentro"
+  title: "Lo que florece adentro de {building}"
+  subtitle: "{n:,} lugares con presencia digital en este edificio"
+neighborhood:
+  web_title: "Lo que florece en las colonias"
+  title: "Lo que florece en {building}"
+  subtitle: "{n:,} lugares con presencia digital en esta colonia"
+around:
+  web_title: "Lo que florece alrededor"
+  title: "Lo que florece alrededor de {building}"
+  subtitle: "{n:,} lugares con presencia digital a {m} m o menos, por las calles"
+texts:
+  "What is inside": "Lo que hay adentro"
+  "The building": "El edificio"
+  "In the building and nearby": "En el edificio y cerca"
+  "inside": "adentro"
+  "nearby": "cerca"
+  "Inside = on the building's outline or within {b} m of its wall (dots with a dark edge). Nearby = up to {m} m along the streets. A point does not say the floor.": "Adentro = en el contorno del edificio o a {b} m o menos de su pared (puntos con borde oscuro). Cerca = hasta {m} m por las calles. El punto no dice el piso."
+  "The neighborhood": "La colonia"
+  "Neighborhoods": "Colonias"
+  "This is the neighborhood with the most places, and the others are smaller, on the same scale.": "Esta es la colonia con más lugares; las demás son más pequeñas, en la misma escala."
+  "The dashed circle is the size of {best}, the neighborhood with the most places ({n:,}).": "El círculo punteado es el tamaño de {best}, la colonia con más lugares ({n:,})."
+  "Each ring is one level of category, from general to specific; the angle is the number of places.": "Cada anillo es un nivel de categoría, de lo general a lo específico; el ángulo es el número de lugares."
+  "A bigger neighborhood has room for more places: this one has {d:,} per km².": "En una colonia más grande caben más lugares: esta tiene {d:,} por km²."
+  "A place counts when its point is inside the building or within {m} m of its wall. A point does not say the floor.": "Un lugar cuenta cuando su punto está dentro del edificio o a {m} m o menos de su pared. El punto no dice el piso."
+  "Buildings": "Edificios"
+  "What is within reach": "Lo que hay al alcance"
+  "The {m} m along the streets": "Los {m} m por las calles"
+  "Each ring is one level of category, from general to specific; the angle is the number of places. The dashed circle is the size of {best}, the building with the most places ({n:,}).": "Cada anillo es un nivel de categoría, de lo general a lo específico; el ángulo es el número de lugares. El círculo punteado es el tamaño de {best}, el edificio con más lugares ({n:,})."
+  "Each ring is one level of category, from general to specific; the angle is the number of places. This is the building with the most places, and the others are smaller, on the same scale.": "Cada anillo es un nivel de categoría, de lo general a lo específico; el ángulo es el número de lugares. Este es el edificio con más lugares; los demás son más pequeños, en la misma escala."
+  "One night on Airbnb: ${v:.0f} (median of {n:,} apartments). In the whole city, ${c:.0f}.": "Una noche en Airbnb: ${v:.0f} (mediana de {n:,} apartamentos). En toda la ciudad, ${c:.0f}."
+  "Airbnb: fewer than {n} apartments, so no price": "Airbnb: menos de {n} apartamentos, sin precio"
+  "Prices are asking prices from Airbnb pages gathered by hand, not bookings; one value per apartment (its median).": "Los precios son los pedidos en páginas de Airbnb recopiladas a mano, no reservas; un valor por apartamento (su mediana)."
+  "The outline of this building is not known yet, so its own places are counted with the nearby ones.": "Aún no se conoce el contorno de este edificio, así que sus propios lugares se cuentan con los cercanos."
+groups:
+  food_and_drink: Comida y bebida
+  shopping: Compras
+  sports_and_recreation: Deporte y recreación
+  health_care: Salud
+  travel_and_transportation: Viajes y transporte
+  arts_and_entertainment: Arte y entretenimiento
+  lifestyle_services: Bienestar y estilo de vida
+  education: Educación
+  community_and_government: Comunidad y gobierno
+  cultural_and_historic: Cultura e historia
+  geographic_entities: Entidades geográficas
+  lodging: Alojamiento
+  services_and_business: Servicios y negocios
+  other: Sin categoría
+categories:
+  restaurant: Restaurante
+  casual_eatery: Comida informal
+  fast_food_restaurant: Comida rápida
+  sandwich_shop: Sándwiches
+  food_truck: Food truck
+  pizza_restaurant: Pizzería
+  european_restaurant: Restaurante europeo
+  mediterranean_restaurant: Restaurante mediterráneo
+  italian_restaurant: Restaurante italiano
+  spanish_restaurant: Restaurante español
+  french_restaurant: Restaurante francés
+  latin_american_restaurant: Restaurante latinoamericano
+  central_american_restaurant: Restaurante centroamericano
+  honduran_restaurant: Restaurante hondureño
+  south_american_restaurant: Restaurante sudamericano
+  caribbean_restaurant: Restaurante caribeño
+  mexican_restaurant: Restaurante mexicano
+  american_restaurant: Restaurante estadounidense
+  north_american_restaurant: Restaurante norteamericano
+  asian_restaurant: Restaurante asiático
+  east_asian_restaurant: Restaurante de Asia oriental
+  chinese_restaurant: Restaurante chino
+  japanese_restaurant: Restaurante japonés
+  korean_restaurant: Restaurante coreano
+  sushi_restaurant: Sushi
+  seafood_restaurant: Mariscos
+  steakhouse: Carnes a la parrilla
+  barbecue_restaurant: Asados
+  chicken_restaurant: Pollo
+  chicken_wings_restaurant: Alitas
+  burger_restaurant: Hamburguesas
+  taco_restaurant: Tacos
+  buffet_restaurant: Bufé
+  breakfast_and_brunch_restaurant: Desayunos y brunch
+  vegetarian_restaurant: Restaurante vegetariano
+  bar: Bar
+  pub: Pub
+  lounge: Lounge
+  sports_bar: Bar deportivo
+  cocktail_bar: Coctelería
+  brewery: Cervecería
+  beverage_shop: Bebidas
+  non_alcoholic_beverage_venue: Bebidas sin alcohol
+  alcoholic_beverage_venue: Bebidas alcohólicas
+  coffee_shop: Cafetería
+  cafe: Café
+  smoothie_juice_bar: Jugos y batidos
+  bakery: Panadería
+  dessert_shop: Postres
+  ice_cream_shop: Heladería
+  donut_shop: Donas
+  cupcake_shop: Cupcakes
+  food_and_beverage_store: Tienda de alimentos y bebidas
+  grocery_store: Supermercado
+  supermarket: Supermercado
+  convenience_store: Tienda de conveniencia
+  market: Mercado
+  butcher_shop: Carnicería
+  liquor_store: Licorería
+  retail: Comercio
+  specialty_store: Tienda especializada
+  shopping_mall: Centro comercial
+  department_store: Tienda por departamentos
+  fashion_and_apparel_store: Ropa y moda
+  clothing_store: Ropa
+  womens_clothing_store: Ropa de mujer
+  mens_clothing_store: Ropa de hombre
+  childrens_clothing_store: Ropa infantil
+  shoe_store: Zapatería
+  jewelry_store: Joyería
+  electronics_store: Electrónica
+  computer_store: Computadoras
+  mobile_phone_store: Celulares
+  bookstore: Librería
+  gift_shop: Regalos
+  flower_shop: Floristería
+  toy_store: Juguetería
+  furniture_store: Mueblería
+  hardware_store: Ferretería
+  home_and_garden_store: Hogar y jardín
+  home_improvement_store: Mejoras del hogar
+  cosmetics_and_beauty_store: Cosméticos y belleza
+  pet_store: Tienda de mascotas
+  pharmacy: Farmacia
+  drugstore: Farmacia
+  sporting_goods_store: Artículos deportivos
+  auto_parts_store: Repuestos
+  optician: Óptica
+  eyewear_store: Óptica
+  health_care: Salud
+  doctor: Médico
+  dentist: Dentista
+  general_dentistry: Odontología general
+  orthodontist: Ortodoncista
+  hospital: Hospital
+  medical_center: Centro médico
+  clinic: Clínica
+  laboratory: Laboratorio
+  diagnostic_service: Diagnóstico
+  psychologist: Psicología
+  pediatrician: Pediatría
+  dermatologist: Dermatología
+  physical_therapy: Fisioterapia
+  outpatient_care_facility: Atención ambulatoria
+  beauty_salon: Salón de belleza
+  beauty_service: Belleza
+  hair_salon: Peluquería
+  barber: Barbería
+  barber_shop: Barbería
+  nail_salon: Uñas
+  spa: Spa
+  massage: Masajes
+  tattoo_and_piercing: Tatuajes y perforaciones
+  personal_care_and_beauty_service: Cuidado personal y belleza
+  gym: Gimnasio
+  fitness_studio: Estudio de ejercicio
+  yoga_studio: Yoga
+  pilates_studio: Pilates
+  park: Parque
+  sports_club: Club deportivo
+  sport_and_fitness_facility: Instalación deportiva
+  dance_school: Escuela de baile
+  school: Escuela
+  elementary_school: Escuela primaria
+  high_school: Secundaria
+  preschool: Preescolar
+  place_of_learning: Centro de enseñanza
+  college_university: Universidad
+  language_school: Escuela de idiomas
+  specialty_school: Escuela especializada
+  hotel: Hotel
+  hostel: Hostal
+  motel: Motel
+  bed_and_breakfast: Alojamiento y desayuno
+  holiday_rental_home: Alquiler vacacional
+  gas_station: Gasolinera
+  parking: Estacionamiento
+  car_rental_service: Alquiler de vehículos
+  taxi_service: Taxi
+  bus_station: Terminal de buses
+  travel_agent: Agencia de viajes
+  travel_agency: Agencia de viajes
+  airline: Aerolínea
+  tour_operator: Operador turístico
+  automotive_repair: Taller mecánico
+  car_dealer: Venta de vehículos
+  car_wash: Lavado de autos
+  bank: Banco
+  bank_or_credit_union: Banco o cooperativa
+  atm: Cajero automático
+  money_transfer_service: Remesas
+  financial_service: Servicios financieros
+  insurance_agency: Seguros
+  accountant: Contabilidad
+  lawyer: Abogado
+  attorney_or_law_firm: Abogados
+  legal_service: Servicios legales
+  real_estate_service: Bienes raíces
+  real_estate_agent: Agente de bienes raíces
+  professional_service: Servicios profesionales
+  business_to_business: Servicios a empresas
+  b2b_service: Servicios a empresas
+  corporate_or_business_office: Oficina
+  marketing_agency: Mercadeo
+  advertising_agency: Publicidad
+  software_development: Desarrollo de software
+  graphic_designer: Diseño gráfico
+  event_planning: Eventos
+  event_or_party_service: Eventos y fiestas
+  photographer: Fotografía
+  printing_service: Imprenta
+  construction_service: Construcción
+  architect: Arquitectura
+  home_service: Servicios para el hogar
+  laundry_service: Lavandería
+  laundromat: Lavandería
+  dry_cleaning: Tintorería
+  veterinarian: Veterinaria
+  pet_service: Servicios para mascotas
+  shipping_center: Envíos
+  telecommunications_service: Telecomunicaciones
+  employment_agency: Agencia de empleo
+  embassy: Embajada
+  government_office: Oficina de gobierno
+  government_department: Oficina de gobierno
+  police_station: Policía
+  fire_station: Bomberos
+  post_office: Correos
+  library: Biblioteca
+  community_center: Centro comunitario
+  social_or_community_service: Servicio social o comunitario
+  non_governmental_association: Organización no gubernamental
+  religious_organization: Organización religiosa
+  place_of_worship: Lugar de culto
+  christian_place_of_worship: Iglesia cristiana
+  catholic_church: Iglesia católica
+  protestant_church: Iglesia protestante
+  evangelical_church: Iglesia evangélica
+  church: Iglesia
+  museum: Museo
+  art_gallery: Galería de arte
+  monument: Monumento
+  movie_theater: Cine
+  theatre: Teatro
+  music_venue: Sala de música
+  nightclub: Discoteca
+  dance_club: Discoteca
+  casino: Casino
+  arcade: Videojuegos
+  media_company: Medios
+  radio_station: Radio
+  television_station: Televisión
+  courthouse: Juzgado
+  auto_dealer: Venta de vehículos
+  dental_clinic: Clínica dental
+  historic_site: Sitio histórico
+  auditorium: Auditorio
+  building_or_construction_service: Construcción
+  pizza_delivery_service: Pizza a domicilio
+  food_delivery_service: Comida a domicilio
+  delivery_service: Entregas a domicilio
+  civic_organization: Organización cívica
+  civic_organization_office: Oficina de organización cívica
+  political_organization: Organización política
+  town_hall: Municipalidad
+  city_hall: Municipalidad
+  local_and_state_government_office: Oficina de gobierno
+  federal_government_office: Oficina de gobierno
+  public_utility_service: Servicio público
+  utility_service: Servicio público
+  electric_utility_service: Energía eléctrica
+  water_utility_service: Agua potable
+  prison: Centro penal
+  military_site: Sitio militar
+  cemetery: Cementerio
+  funeral_service: Funeraria
+  child_care_or_day_care: Guardería
+  day_care_preschool: Guardería
+  senior_living_facility: Hogar de adultos mayores
+  charity_organization: Organización benéfica
+  labor_union: Sindicato
+  performing_arts_venue: Artes escénicas
+  event_space: Salón de eventos
+  event_venue: Salón de eventos
+  wedding_venue: Salón de bodas
+  stadium_arena: Estadio
+  sports_complex: Complejo deportivo
+  soccer_field: Cancha de fútbol
+  swimming_pool: Piscina
+  playground: Área de juegos
+  plaza: Plaza
+  public_plaza: Plaza
+  karaoke_bar: Karaoke
+  bowling_alley: Boliche
+  amusement_park: Parque de diversiones
+  cultural_center: Centro cultural
+  landmark_and_historical_building: Edificio histórico
+  memorial_site: Memorial
+  statue_sculpture: Estatua
+  synagogue: Sinagoga
+  mosque: Mezquita
+  buddhist_temple: Templo budista
+  seminary: Seminario
+  middle_school: Educación media
+  private_school: Escuela privada
+  public_school: Escuela pública
+  vocational_and_technical_school: Escuela técnica
+  music_school: Escuela de música
+  art_school: Escuela de arte
+  driving_school: Escuela de manejo
+  cooking_school: Escuela de cocina
+  tutoring_service: Tutorías
+  tutoring_center: Tutorías
+  education_service: Servicios educativos
+  educational_service: Servicios educativos
+  educational_research_institute: Instituto de investigación
+  campus_building: Edificio universitario
+  emergency_room: Emergencias
+  emergency_or_urgent_care_facility: Emergencias
+  urgent_care_clinic: Atención de urgencias
+  blood_bank: Banco de sangre
+  nutritionist: Nutrición
+  optometrist: Optometría
+  ophthalmologist: Oftalmología
+  cardiologist: Cardiología
+  surgeon: Cirugía
+  plastic_surgeon: Cirugía plástica
+  obstetrician_and_gynecologist: Ginecología
+  counseling_and_mental_health: Salud mental
+  mental_health_service: Salud mental
+  chiropractor: Quiropráctica
+  medical_service: Servicio médico
+  medical_supply: Insumos médicos
+  medical_supply_store: Insumos médicos
+  day_spa: Spa
+  skin_care: Cuidado de la piel
+  waxing: Depilación
+  makeup_artist: Maquillaje
+  eyelash_service: Pestañas
+  tanning_salon: Bronceado
+  motorcycle_dealer: Venta de motos
+  used_car_dealer: Venta de vehículos usados
+  motorcycle_repair: Taller de motos
+  tire_dealer_and_repair: Llantas
+  tire_shop: Llantas
+  automotive_service: Servicio automotriz
+  vehicle_dealer: Venta de vehículos
+  airport: Aeropuerto
+  transportation_service: Transporte
+  bus_service: Servicio de buses
+  train_station: Estación de tren
+  ground_transport_facility_or_service: Transporte terrestre
+  fueling_station: Gasolinera
+  ev_charging_station: Carga de vehículos eléctricos
+  second_hand_store: Ropa y artículos usados
+  thrift_store: Ropa y artículos usados
+  discount_store: Tienda de descuentos
+  wholesale_store: Mayorista
+  wholesaler: Mayorista
+  office_equipment: Equipo de oficina
+  stationery_store: Papelería
+  arts_and_crafts_store: Manualidades
+  fabric_store: Telas
+  appliance_store: Electrodomésticos
+  lighting_store: Iluminación
+  mattress_store: Colchones
+  nursery_and_gardening_store: Vivero
+  building_supply_store: Materiales de construcción
+  paint_store: Pinturas
+  music_store: Tienda de música
+  video_game_store: Videojuegos
+  toys_and_games_store: Juguetes y juegos
+  health_food_store: Alimentos saludables
+  fruit_and_vegetable_store: Frutas y verduras
+  seafood_market: Pescadería
+  candy_store: Dulces
+  chocolatier: Chocolates
+  perfume_store: Perfumería
+  watch_store: Relojería
+  online_shop: Tienda en línea
+  internet_service_provider: Proveedor de internet
+  it_service_and_computer_repair: Computación y reparación
+  it_consultant: Consultoría informática
+  electronics_repair_shop: Reparación de electrónicos
+  mobile_phone_repair: Reparación de celulares
+  consultant: Consultoría
+  business_management_service: Gestión empresarial
+  human_resource_service: Recursos humanos
+  security_service: Seguridad
+  cleaning_service: Limpieza
+  home_cleaning: Limpieza
+  plumbing: Fontanería
+  electrician: Electricista
+  contractor: Contratista
+  landscaping: Jardinería
+  interior_design: Diseño de interiores
+  locksmith: Cerrajería
+  storage_facility: Bodegas
+  moving_service: Mudanzas
+  courier_and_delivery_service: Mensajería
+  freight_and_cargo_service: Carga
+  manufacturer: Fábrica
+  industrial_equipment: Equipo industrial
+  industrial_company: Industria
+  notary_public: Notaría
+  tax_service: Impuestos
+  credit_union: Cooperativa
+  loan_agency: Préstamos
+  pawn_shop: Casa de empeño
+  currency_exchange: Cambio de moneda
+  investing: Inversiones
+  pet_groomer: Peluquería de mascotas
+  animal_shelter: Refugio de animales
+  catering_service: Banquetes
+  caterer: Banquetes
+  food_court: Área de comidas
+  food_stand: Puesto de comida
+  diner: Comedor
+  bistro: Bistró
+  salad_bar: Ensaladas
+  soup_restaurant: Sopas
+  vegan_restaurant: Restaurante vegano
+  indian_restaurant: Restaurante indio
+  thai_restaurant: Restaurante tailandés
+  middle_eastern_restaurant: Restaurante de Medio Oriente
+  arabian_restaurant: Restaurante árabe
+  argentine_restaurant: Restaurante argentino
+  peruvian_restaurant: Restaurante peruano
+  colombian_restaurant: Restaurante colombiano
+  cuban_restaurant: Restaurante cubano
+  salvadoran_restaurant: Restaurante salvadoreño
+  tea_room: Té
+  bubble_tea_shop: Té de burbujas
+  wine_bar: Bar de vinos
+  beer_bar: Bar de cervezas
+  beer_garden: Jardín cervecero
+  hookah_bar: Narguile
+  lodge: Cabañas
+  cabin: Cabañas
+  resort: Resort
+  inn: Posada
+  guest_house: Casa de huéspedes
+  serviced_apartment: Apartamento con servicios
+  apartment: Apartamentos
+  condominium: Condominio
+  real_estate_developer: Desarrolladora inmobiliaria
+  property_management: Administración de propiedades
+  martial_arts_club: Artes marciales
+  boxing_gym: Boxeo
+  crossfit_gym: CrossFit
+  dance_studio: Estudio de baile
+  tennis_court: Cancha de tenis
+  basketball_court: Cancha de baloncesto
+  golf_course: Campo de golf
+  river: Río
+  mountain: Montaña
+  lake: Lago
+  bridge: Puente
+  doctors_office: Consultorio médico
+  beauty_supply_store: Artículos de belleza
+  beauty_product_supplier: Artículos de belleza
+  party_and_event_planning: Organización de eventos
+  auto_detailing: Detallado de autos
+  travel_service: Servicios de viaje
+  sport_league: Liga deportiva
+  sports_league: Liga deportiva
+  pool_billiards: Billar
+  pool_hall: Billar
+  lottery_vendor: Lotería
+  lottery_ticket: Lotería
+  family_medicine_doctor: Medicina familiar
+  internal_medicine: Medicina interna
+  general_practitioner: Medicina general
+  gastroenterologist: Gastroenterología
+  neurologist: Neurología
+  urologist: Urología
+  oncologist: Oncología
+  endocrinologist: Endocrinología
+  psychiatrist: Psiquiatría
+  orthopedist: Ortopedia
+  podiatrist: Podología
+  radiologist: Radiología
+  ear_nose_and_throat: Otorrinolaringología
+  oral_surgeon: Cirugía oral
+  cosmetic_dentist: Odontología estética
+  pediatric_dentist: Odontopediatría
+  endodontist: Endodoncia
+  periodontist: Periodoncia
+  prosthodontist: Prostodoncia
+  health_and_medical: Salud
+  medical_spa: Spa médico
+  weight_loss_center: Control de peso
+  alternative_medicine: Medicina alternativa
+  acupuncture: Acupuntura
+  home_health_care: Cuidado en casa
+  fertility: Fertilidad
+  fertility_clinic: Clínica de fertilidad
+  eye_care_clinic: Clínica de ojos
+  surgical_center: Centro quirúrgico
+  diagnostic_imaging: Imágenes diagnósticas
+  medical_laboratory: Laboratorio médico
+  hair_removal: Depilación
+  hair_replacement: Restauración capilar
+  wellness_program: Programa de bienestar
+  personal_trainer: Entrenador personal
+  life_coach: Coach de vida
+  sports_and_fitness_instruction: Clases de deporte
+  bicycle_store: Bicicletas
+  bicycle_shop: Bicicletas
+  outdoor_gear: Artículos para aire libre
+  nutrition_and_supplement_store: Suplementos
+  vitamins_and_supplements: Suplementos
+  computer_hardware_company: Equipo de cómputo
+  mobile_phone_accessories: Accesorios para celular
+  fashion_accessories_store: Accesorios de moda
+  fashion: Moda
+  boutique: Boutique
+  bridal_shop: Vestidos de novia
+  lingerie_store: Lencería
+  uniform_store: Uniformes
+  handbag_stores: Bolsos
+  luggage_store: Maletas
+  baby_gear_and_furniture: Artículos para bebé
+  kitchen_and_bath: Cocina y baño
+  kitchen_supply_store: Artículos de cocina
+  home_decor: Decoración del hogar
+  home_goods_store: Artículos para el hogar
+  flowers_and_gifts_shop: Flores y regalos
+  souvenir_shop: Recuerdos
+  antique_store: Antigüedades
+  tobacco_shop: Tabaquería
+  vape_store: Vapeadores
+  warehouse_club: Club de compras
+  outlet_store: Outlet
+  shopping: Compras
+  shopping_center: Centro comercial
+  hobby_shop: Pasatiempos
+  photography_store_and_service: Fotografía
+  photo_studio: Estudio fotográfico
+  printing_equipment_and_supply: Equipo de impresión
+  sign_making: Rótulos
+  screen_printing_t_shirt_printing: Impresión de camisetas
+  pest_control_service: Control de plagas
+  hvac_service: Aire acondicionado
+  carpenter: Carpintería
+  engineering_service: Ingeniería
+  real_estate: Bienes raíces
+  apartments: Apartamentos
+  coworking_space: Coworking
+  shared_office_space: Coworking
+  business_consulting: Consultoría
+  immigration_law: Derecho migratorio
+  bookkeeper: Contabilidad
+  loan_service: Préstamos
+  information_technology_company: Tecnología
+  web_designer: Diseño web
+  event_photography: Fotografía de eventos
+  dj_service: DJ
+  party_supply: Artículos para fiestas
+  tailor: Sastrería
+  sewing_and_alterations: Costura y arreglos
+  shoe_repair: Reparación de calzado
+  visa_agent: Trámites de visa
+  passport_and_visa_service: Pasaportes y visas
+  tour_agency: Agencia de turismo
+  sightseeing_tour_agency: Agencia de turismo
+  auto_glass_service: Vidrios de autos
+  auto_body_shop: Enderezado y pintura
+  oil_change_station: Cambio de aceite
+  emissions_inspection: Revisión de vehículos
+  towing_service: Grúa
+  truck_dealer: Venta de camiones
+  bubble_tea: Té de burbujas
+  delicatessen: Delicatessen
+  healthy_food_restaurant: Comida saludable
+  frozen_yogurt_shop: Yogur helado
+  pastry_shop: Repostería
+  tex_mex_restaurant: Restaurante tex-mex
+  brazilian_restaurant: Restaurante brasileño
+  arts_and_entertainment: Arte y entretenimiento
+  entertainment_venue: Entretenimiento
+  escape_room: Sala de escape
+  festival: Festival
+  comedy_club: Club de comedia
+  topic_concert_venue: Conciertos
+  social_club: Club social
+  veterans_organization: Organización de veteranos
+  youth_organization: Organización juvenil
+  family_service_center: Servicios para la familia
+  public_service_and_government: Servicio público
+  law_enforcement: Seguridad pública
+  dog_trainer: Entrenador de perros
+  business: Negocios
+  computer_coaching: Clases de computación
+  test_preparation: Preparación de exámenes
+  adult_education: Educación de adultos
+  medical_school: Escuela de medicina
+  nursing_school: Escuela de enfermería
+  cosmetology_school: Escuela de belleza

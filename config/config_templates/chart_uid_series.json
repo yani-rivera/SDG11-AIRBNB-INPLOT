@@ -1,0 +1,52 @@
+{
+  "_about": "Config for scripts/chart_uid_series.py — median nightly price by month for selected neighborhoods (SDG11UIDs), one small panel each, with the city reference line.",
+  "config_version": "1.1.0",
+  "type": "ALL",
+  "all_label": "ALL",
+  "uid_stat": "median",
+  "selection": {
+    "_about": "List SDG11UIDs to chart them in that order; leave empty to take the top_n UIDs with most listings over the period.",
+    "uids": [],
+    "top_n": 12,
+    "min_months": 3,
+    "exclude_uid": "NO_UID"
+  },
+  "reference": {
+    "_about": "City line in every panel: median across UIDs of their monthly uid_stat (same as the boxplot's black line).",
+    "show": true,
+    "min_listings_per_uid": 1
+  },
+  "show_n": true,
+  "ncols": 3,
+  "share_y": true,
+  "style": {
+    "uid_color": "#2a78d6",
+    "reference_color": "#9a9993",
+    "surface": "#fcfcfb",
+    "text_primary": "#0b0b0b",
+    "text_secondary": "#52514e",
+    "grid": "#e4e3df",
+    "font_size": 9,
+    "panel_width_in": 4.0,
+    "panel_height_in": 2.0,
+    "dpi": 200
+  },
+  "labels": {
+    "source": "Source: Airbnb search pages gathered by hand, 2026. Asking prices, not bookings; one value per listing and month.",
+    "title": "Median Airbnb nightly price by neighborhood",
+    "subtitle": "{type}. Blue = neighborhood median, USD per night that month; grey dashed = city (median across neighborhoods).\nSmall numbers = listings behind each point. Months shown as yy_mm.",
+    "y_axis": "USD per night",
+    "uid_line": "Neighborhood median",
+    "reference_line": "City median of neighborhoods"
+  },
+  "output": {
+    "dir": "output/charts/{city}",
+    "stem": "uid_series_price_{type}_{city}",
+    "formats": [
+      "png",
+      "svg"
+    ],
+    "write_values_csv": true,
+    "encoding": "utf-8-sig"
+  }
+}

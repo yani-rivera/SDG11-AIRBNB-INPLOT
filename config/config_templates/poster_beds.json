@@ -1,0 +1,53 @@
+{
+  "_about": "Config for scripts/poster_types.py --beds: apartments by number of bedrooms. GIS, style, months, exclusions and signature come from poster_map.json; Spanish texts from config/languages/es.json, poster_beds.",
+  "config_version": "1.0.0",
+  "poster_config": "config/poster_map.json",
+  "by": "bedrooms",
+  "language_section": "poster_beds",
+  "of_type": "Apartment",
+  "top_bedrooms": 3,
+  "types": [
+    "Studio",
+    "1",
+    "2",
+    "3+"
+  ],
+  "_types": "Studio, 1, 2 ... up to top_bedrooms with a +",
+  "largest_hexagon_pt": 62,
+  "names_per_map": 6,
+  "_names_per_map": "the largest neighborhoods of each map have their name",
+  "table_rows": 12,
+  "short_names": [
+    "Colonia ",
+    "Residencial "
+  ],
+  "size_in": [
+    24,
+    17.5
+  ],
+  "labels": {
+    "title": "How Much Room for a Night, Airbnb",
+    "subtitle": "{n} apartments in Tegucigalpa, by number of bedrooms, {period}",
+    "how_to_read": "One hexagon = one neighborhood. Bigger = more apartments, on the same scale in every map. Colour = median price per night.",
+    "count": "{n} apartments, {share} of every 100",
+    "colour": "Median price per night, USD",
+    "no_price": "fewer than {min_n}: no price",
+    "box": "What does each bedroom add?",
+    "box_note": "Price per night, USD. Box = the middle half; line = median; whiskers = up to {whis} × IQR. Sizes with fewer than {min_n} apartments have no box.",
+    "table": "What size does each neighborhood offer?",
+    "table_note": "Number of apartments, in the {rows} neighborhoods with most. Darker = a larger share of that neighborhood's apartments.",
+    "size": "Apartments",
+    "limits": "Only listings offered online for the dates searched: there may be more. Asking prices from Airbnb pages gathered by hand, not bookings. One value per apartment (its median). Bedrooms as the listing says. {off} apartments have no neighborhood on the map; {outside} are outside the frame. A hexagon may be moved a little so that it does not cover another.",
+    "others_one": "{n} apartment does not say how many bedrooms it has.",
+    "others": "{n} apartments do not say how many bedrooms they have."
+  },
+  "output": {
+    "stem": "poster_{city}_{period}_bedrooms"
+  },
+  "names": {
+    "Studio": "Studios",
+    "1": "1 bedroom",
+    "2": "2 bedrooms",
+    "3+": "3 or more"
+  }
+}

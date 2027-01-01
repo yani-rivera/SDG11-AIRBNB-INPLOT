@@ -1,0 +1,67 @@
+{
+  "_about": "Config for scripts/chart_uid_box.py: boxplots of nightly price per listing by month, whole city plus one panel per neighborhood (SDG11UID).",
+  "config_version": "1.4.0",
+  "type": "Apartment",
+  "all_label": "ALL",
+  "uid_stat": "median",
+  "selection": {
+    "_about": "uids empty = automatic: every neighborhood with a box (min_n_for_box listings) in at least min_box_months months, most listings first, up to max_panels. List SDG11UIDs to choose them yourself.",
+    "uids": [],
+    "max_panels": 11,
+    "min_box_months": 3,
+    "exclude_uid": "NO_UID"
+  },
+  "bedrooms": {
+    "_about": "Used by --by bedrooms and --bedrooms N: columns of the card files.",
+    "column": "bedrooms",
+    "studio": "studio",
+    "id": "listing_id",
+    "encoding": "utf-8-sig"
+  },
+  "max_buildings_in_grid": 8,
+  "city_panel": true,
+  "whisker_iqr": 1.5,
+  "min_n_for_box": 5,
+  "y_max": "auto",
+  "_y_max": "auto = cut just above the highest whisker and mark how many listings are above; null = fit every listing; a number cuts there.",
+  "first_name_only": true,
+  "ncols": 3,
+  "style": {
+    "line": "#2a78d6",
+    "fill": "#cde2fb",
+    "surface": "#fcfcfb",
+    "text_primary": "#0b0b0b",
+    "text_secondary": "#52514e",
+    "grid": "#e4e3df",
+    "font_size": 9,
+    "panel_width_in": 4.0,
+    "panel_height_in": 2.9,
+    "dpi": 200
+  },
+  "labels": {
+    "source": "Source: Airbnb search pages gathered by hand, 2026. Asking prices, not bookings; one value per listing and month.",
+    "title": "Airbnb nightly price by month and neighborhood",
+    "title_building": "Airbnb nightly price by month and building",
+    "title_bedrooms": "Airbnb nightly price by month and bedrooms",
+    "title_building_x_bedrooms": "Airbnb nightly price by building and bedrooms",
+    "subtitle": "{type}, USD per night, one value per listing. Box = middle half of listings; black line = median; whiskers = up to {whis} × IQR.\nn = listings. Months shown as yy_mm.",
+    "dots_note": " Hollow dots = beyond the whiskers; under {min_n} listings, dots only.",
+    "public_note": " Under {min_n} listings, only the count is shown.",
+    "cut_note": " ▲ = listings above ${top}, not drawn.",
+    "city_panel": "All neighborhoods",
+    "city_panel_building_x_bedrooms": "All known buildings",
+    "city_panel_bedrooms": "All sizes",
+    "city_panel_building": "All known buildings",
+    "y_axis": "USD per night"
+  },
+  "output": {
+    "dir": "output/charts/{city}",
+    "stem": "uid_box_price_{type}_{city}",
+    "stem_building": "building_box_price_{type}_{city}",
+    "stem_bedrooms": "bedrooms_box_price_{type}_{city}",
+    "stem_building_x_bedrooms": "building_x_bedrooms_box_price_{type}_{city}",
+    "formats": ["png", "svg"],
+    "write_stats_csv": true,
+    "encoding": "utf-8-sig"
+  }
+}

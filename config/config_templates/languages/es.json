@@ -1,0 +1,639 @@
+{
+  "_about": "Spanish texts for the posters. Change any text on the right; keep the {words} in braces and the names on the left. In 'texts', the left side is the English text of the code: do not change it. 'own_texts' is for texts you wrote in poster_map.json, such as sources: the left side must be exactly what you wrote there.",
+  "months": [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"
+  ],
+  "period_one": "{m} de {y}",
+  "period": "{m1} a {m2} de {y}",
+  "period_years": "{m1} de {y1} a {m2} de {y}",
+  "locator": "En el recuadro: la parte de la ciudad en este mapa",
+  "words": {
+    "city": "Toda la ciudad",
+    "few": "menos de {n} apartamentos",
+    "mini": "{n:,} apartamentos, {v:.0f} de cada 100",
+    "why": "{num}  {place}: {promise}, {v:.0f} de cada 100",
+    "not_in_table": "Con el color de una promesa que no está en la tabla:",
+    "no_title": "No se cuentan {n} apartamentos sin título.",
+    "off_map": "{n} no tienen colonia en el mapa y cuentan solo para la ciudad.",
+    "skipped": "No se usaron: {months}.",
+    "neighborhoods": "Colonias",
+    "locator": "Mapa de ubicación",
+    "stronger": "Color más fuerte en la tabla y en los mapas pequeños = más común.",
+    "cite": "Cómo citar",
+    "map": "Mapa",
+    "off_map_one": "{n} no tiene colonia en el mapa y cuenta solo para la ciudad.",
+    "no_title_one": "No se cuenta {n} apartamento sin título.",
+    "few_color": "ninguna promesa con {n} apartamentos o más",
+    "tie": "Hay empate, y el mapa muestra solo una: {places}."
+  },
+  "poster_lures": {
+    "labels": {
+      "title": "Palabras dulces: lo que prometen los anfitriones en Tegucigalpa",
+      "subtitle": "Las palabras en los títulos de {n:,} apartamentos de Airbnb, {period}",
+      "how_to_read": "Color en el mapa = lo que más promete cada colonia. Los números son los de la tabla.",
+      "table": "Cuántos de cada 100 apartamentos usan cada promesa",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Lo que los anfitriones escriben en el título, no lo que la vivienda tiene ni a qué distancia está. Un título puede hacer varias promesas. Solo títulos: no se leyeron las descripciones."
+    },
+    "kinds": {
+      "attractor": "un lugar cercano",
+      "amenity": "algo de la vivienda",
+      "wording": "una palabra dulce"
+    }
+  },
+  "promises": {
+    "US Embassy": "Embajada de EE. UU.",
+    "Airport": "Aeropuerto",
+    "Any mall or shopping": "Centro comercial",
+    "Multiplaza": "Multiplaza",
+    "City Mall": "City Mall",
+    "Cascadas Mall": "Cascadas Mall",
+    "Hospital or clinic": "Hospital o clínica",
+    "University": "Universidad",
+    "Government center": "Centro de Gobierno",
+    "Historic center": "Centro histórico",
+    "Stadium": "Estadio",
+    "Suyapa Basilica": "Basílica de Suyapa",
+    "El Picacho": "El Picacho",
+    "Morazán Boulevard": "Bulevar Morazán",
+    "Restaurants and cafes": "Restaurantes y cafés",
+    "View": "Vista",
+    "Pool": "Piscina",
+    "Parking": "Parqueo",
+    "Security": "Seguridad",
+    "Cozy": "Acogedor",
+    "Luxury": "Lujo",
+    "Modern": "Moderno",
+    "Central location": "Céntrico",
+    "New": "Nuevo"
+  },
+  "poster_map": {
+    "labels": {
+      "title": "Donde Tegucigalpa recibe a sus huéspedes",
+      "subtitle": "Precios pedidos en Airbnb por colonia, {period}",
+      "how_to_read": "Más oscuro = precio mediano por noche más alto. Círculo más grande = más anuncios.",
+      "numbers": "Los números son los mismos del gráfico del mismo tipo.",
+      "types": {
+        "ALL": "Todos los tipos",
+        "Apartment": "Apartamentos",
+        "House": "Casas",
+        "Room": "Habitaciones",
+        "Hotel": "Hoteles",
+        "Others": "Otros"
+      },
+      "map": "{type}: precio mediano por noche",
+      "box": "{type}: precio por noche, USD",
+      "bar": "{type}: número de anuncios (precio mediano)",
+      "trend": "{type}: precio mediano por mes, USD",
+      "box_note": "Cajas: la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja; los anuncios más allá no se dibujan.",
+      "all_row": "Toda la ciudad",
+      "few": "menos de {min_n} anuncios: sin precio",
+      "none": "sin anuncios recopilados",
+      "limits": "Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por anuncio (su mediana).",
+      "currency": "Todos los precios están en dólares estadounidenses (USD) por noche.",
+      "usd_axis": "USD por noche"
+    },
+    "building": {
+      "title": "Los edificios donde Tegucigalpa recibe a sus huéspedes",
+      "subtitle": "Precios pedidos en Airbnb por edificio, {period}",
+      "all_row": "Todos los edificios conocidos"
+    },
+    "waves": {
+      "title": "Ondas entre las torres",
+      "subtitle": "Qué tan cerca están entre sí los edificios con apartamentos de Airbnb y cuánto piden, {period}",
+      "how_to_read": "Cada edificio tiene anillos, uno cada {step} m. Donde se cruzan los de dos edificios, están a menos de {reach} m. Círculo más grande = más anuncios.",
+      "limits": "Precios pedidos y anuncios de páginas de Airbnb recopiladas a mano, no reservas."
+    },
+    "waves_no_boxplot": {
+      "subtitle": "Qué tan cerca están entre sí los edificios con apartamentos de Airbnb, {period}"
+    },
+    "hexagons": {
+      "title": "Donde la ciudad abre sus puertas",
+      "subtitle": "Anuncios de Airbnb por colonia, {period}",
+      "how_to_read": "Color más fuerte = más anuncios.",
+      "limits": "Anuncios de páginas de Airbnb recopiladas a mano: los que se recopilaron, no todos los que existen."
+    },
+    "3d": {
+      "title": "La silueta de una noche en Tegucigalpa",
+      "subtitle": "Apartamentos de Airbnb por colonia, {period}",
+      "how_to_read": "Altura y número de arriba = precio mediano de una noche, en dólares. Color más fuerte = más anuncios. Plano = menos de {min_n} anuncios, sin precio.",
+      "limits": "Precios pedidos en páginas de Airbnb recopiladas a mano: los anuncios que se recopilaron, no todos los que existen."
+    },
+    "swap": {
+      "title": "Las torres de la bienvenida",
+      "how_to_read": "Más alto = más anuncios. Color más fuerte = precio mediano de una noche más alto, en dólares. Números de arriba: anuncios · precio."
+    },
+    "bivariate": {
+      "title": "Muchas puertas, muchos precios",
+      "subtitle": "Apartamentos de Airbnb por colonia: cuántos y cuánto, {period}",
+      "how_to_read": "Más oscuro = más anuncios. Verde = precio mediano por noche más bajo, morado = medio, naranja = más alto. Junto a cada nombre: anuncios y precio.",
+      "limits": "Precios pedidos en páginas de Airbnb recopiladas a mano: los anuncios que se recopilaron, no todos los que existen."
+    }
+  },
+  "wages": {
+    "wage_name": "salario mínimo promedio",
+    "labels": {
+      "line": "Con el {wage_name} (L{monthly:,.0f} al mes), una noche cuesta {parts}.",
+      "part": "{days:.1f} días de trabajo en {type} (${usd:.0f})",
+      "axis": "días de trabajo con el {wage_name}"
+    }
+  },
+  "texts": {
+    "Price per night, USD": "Precio por noche, USD",
+    "under ${a:g}": "menos de ${a:g}",
+    "${a:g} to under ${b:g}": "${a:g} a menos de ${b:g}",
+    "${a:g} or more": "${a:g} o más",
+    "fewer than {n} listings: no price": "menos de {n} anuncios: sin precio",
+    "Each line on a column = ${n:g}.": "Cada línea en una columna = ${n:g}.",
+    "Each line on a column = {n:g} listings.": "Cada línea en una columna = {n:g} anuncios.",
+    "fewer than {n} listings": "menos de {n} anuncios",
+    "neighborhoods of these buildings": "colonias de estos edificios",
+    "one ring every {m:g} m": "un anillo cada {m:g} m",
+    "dashed: approximate position": "con guiones: posición aproximada",
+    "On the map": "En el mapa",
+    "Median price per night, USD": "Precio mediano por noche, USD",
+    "Number of listings": "Número de anuncios",
+    "smallest size: {n} or fewer": "tamaño mínimo: {n} o menos",
+    "How far is each building from the others?": "¿Qué tan lejos está cada edificio de los demás?",
+    "Each dot is another building. The closer to the left, the closer the neighbor.   ● exact   ○ approximate": "Cada punto es otro edificio. Más a la izquierda = más cerca.   ● exacta   ○ aproximada",
+    "What does a night cost in each building?": "¿Cuánto cuesta una noche en cada edificio?",
+    "Box = the middle half of the apartments. Black line and number = median. Dashed line = median of all known buildings. n = apartments.": "Caja = la mitad central de los apartamentos. Línea negra y número = mediana. Línea con guiones = mediana de todos los edificios conocidos. n = apartamentos.",
+    "Whiskers = up to {whis} × IQR; apartments beyond them are not drawn. Prices in US dollars (USD).": "Bigotes = hasta {whis} veces el largo de la caja; los apartamentos más allá no se dibujan. Precios en dólares estadounidenses (USD).",
+    "{n} more buildings have a price on the map but no row in the graph.": "{n} edificios más tienen precio en el mapa pero no fila en el gráfico.",
+    "{n} more neighborhoods have a price on the map but no row in the graph.": "{n} colonias más tienen precio en el mapa pero no fila en el gráfico.",
+    "How to cite": "Cómo citar",
+    "Map": "Mapa",
+    "same neighborhood as {names}": "misma colonia que {names}",
+    " and ": " y ",
+    "next closest: {name}, {d}": "el siguiente: {name}, {d}",
+    "closest: {name}, {d}": "el más cercano: {name}, {d}",
+    "about {m:,} m": "unos {m:,} m",
+    "no other building closer than {m:,.0f} m": "ningún otro a menos de {m:,.0f} m",
+    "ring {k}": "anillo {k}",
+    "rings still overlap": "los anillos aún se cruzan",
+    "Metres, in a straight line": "Metros, en línea recta",
+    "Rings: one every {step:g} m, up to {top:g} m, in a straight line, not by road.": "Anillos: uno cada {step:g} m, hasta {top:g} m, en línea recta, no por calle.",
+    "Dashed rings and hollow dots: the exact position of the building is not known yet, so they are measured from a point in its neighborhood.": "Anillos con guiones y puntos vacíos: aún no se conoce la posición exacta del edificio, así que se miden desde un punto de su colonia.",
+    "{n} or more": "{n} o más",
+    "Listings in the neighborhood": "Anuncios en la colonia",
+    "Each hexagon is {m:g} m wide and shows the total of its neighborhood, not of that exact spot.": "Cada hexágono mide {m:g} m de ancho y muestra el total de su colonia, no el de ese punto exacto.",
+    "listings": "anuncios",
+    "Wage: {wage}; a day is the monthly wage / {days}. L{fx} per USD: {source}.": "Salario: {wage}; un día es el salario mensual / {days}. L{fx} por USD: {source}.",
+    "Locator": "Mapa de ubicación",
+    "Neighborhoods": "Colonias",
+    "Colours": "Colores",
+    "Not used": "No se usaron",
+    "Missing from this map, no position known": "Faltan en este mapa, sin posición conocida",
+    "In the graph but not on the map": "En el gráfico pero no en el mapa",
+    "Listings with no known building, not shown": "Anuncios sin edificio conocido, no se muestran",
+    "Without a neighborhood on the map": "Sin colonia en el mapa",
+    "{n} of {total} ({type})": "{n} de {total} ({type})",
+    "{n} buildings, with a white edge, are placed only by neighborhood, not at their exact position.": "{n} edificios, con borde blanco, están ubicados solo por colonia, no en su posición exacta.",
+    "Tall columns can hide what is behind them, to the north.": "Las columnas altas pueden tapar lo que está detrás, al norte.",
+    "A wider block is a bigger neighborhood, not more listings: compare the heights.": "Un bloque más ancho es una colonia más grande, no más anuncios: compare las alturas.",
+    "{n} buildings with few listings are outside the frame ({type})": "{n} edificios con pocos anuncios quedan fuera del mapa ({type})",
+    "{n} neighborhoods with few listings are outside the frame ({type})": "{n} colonias con pocos anuncios quedan fuera del mapa ({type})",
+    "Not shown, because they are complexes of low buildings, not towers: {names}.": "No se muestran, porque son complejos de edificios bajos y no torres: {names}.",
+    "up to {m} m (about {t:.0f} min)": "hasta {m} m (unos {t:.0f} min)",
+    "Places within {m} m of each building": "Lugares a {m} m o menos de cada edificio",
+    "Total": "Total",
+    "Typical street here*": "Una calle común*",
+    "* Median of {n} random street points in the study area; columns are separate medians, so they do not add up to the total.": "* Mediana de {n} puntos al azar en las calles del área; cada columna es su propia mediana, por eso no suman el total.",
+    "This is the digital presence of businesses, as recorded in Overture Maps, not every business in the area. New ones may not appear yet, and others may have closed.": "Es la presencia digital de los negocios, según Overture Maps, no todos los negocios de la zona. Los nuevos quizá aún no aparecen, y otros pueden haber cerrado.",
+    "{n} places pinned to a shared default point were left out in the whole city.": "En toda la ciudad se dejaron fuera {n} lugares que comparten un mismo punto.",
+    "It shows what surrounds the buildings, not what Airbnb brought.": "Muestra lo que rodea a los edificios, no lo que trajo Airbnb.",
+    "It shows distances only: always take precautions and plan ahead.": "Muestra solo distancias: tome siempre precauciones y planifique con anticipación.",
+    "{n} stores": "{n} tiendas",
+    "Data": "Datos",
+    "Airbnb, search pages gathered by hand": "Airbnb, páginas de búsqueda recopiladas a mano",
+    "Distances follow the streets for cars; stairs and footbridges are not included, so a walk can be shorter.": "Las distancias siguen las calles para carros; no incluyen gradas ni puentes peatonales, así que a pie puede ser menos.",
+    "Malls: their own directories, {when}.": "Centros comerciales: sus propios directorios, {when}.",
+    "Yellow diamond = a mall, with the number of stores in its own directory ({when}). They are not in the table: Overture has only a part of them.": "Rombo amarillo = centro comercial, con las tiendas de su propio directorio ({when}). No están en la tabla: Overture tiene solo una parte.",
+    "Coverage changes from one area to another, so the totals do not say which building has more around it. Only places with a confidence of {c} or more in Overture.": "La cobertura cambia de una zona a otra: el total no dice qué edificio tiene más alrededor. Solo lugares con confianza de {c} o más en Overture.",
+    "Bigger square = more apartments.": "Cuadro más grande = más apartamentos.",
+    "Source": "Fuente",
+    "Cite as": "Cómo citar",
+    "whole city": "toda la ciudad",
+    "No point under {n} listings.": "Sin punto con menos de {n} anuncios.",
+    "Only neighborhoods with {n} listings or more that month.": "Solo con {n} anuncios o más.",
+    "ALL": "Todos los tipos",
+    "Apartment": "Apartamentos",
+    "House": "Casas",
+    "Room": "Habitaciones",
+    "Hotel": "Hoteles",
+    "Others": "Otros",
+    "Studio": "Estudio",
+    "1 bedroom": "1 dormitorio",
+    "2 bedrooms": "2 dormitorios",
+    "3 bedrooms": "3 dormitorios",
+    "4 bedrooms": "4 dormitorios",
+    "5 bedrooms": "5 dormitorios",
+    "6 bedrooms": "6 dormitorios",
+    "version": "versión",
+    "{n} building, with a white edge, is placed only by neighborhood, not at its exact position.": "{n} edificio, con borde blanco, está ubicado solo por colonia, no en su posición exacta.",
+    "{n} building with few listings is outside the frame ({type})": "{n} edificio con pocos anuncios queda fuera del recuadro ({type})",
+    "{n} neighborhood with few listings is outside the frame ({type})": "{n} colonia con pocos anuncios queda fuera del recuadro ({type})",
+    "Where there are {n} apartments or fewer, only the median.": "Donde hay {n} apartamentos o menos, solo la mediana.",
+    "© OpenStreetMap contributors and others": "© colaboradores de OpenStreetMap y otros",
+    "The numbers on the map are those of the graph.": "Los números del mapa son los del gráfico.",
+    "{type} of the known buildings": "{type} de los edificios conocidos",
+    "Where there are {n} listings or fewer, only the median.": "Donde hay {n} anuncios o menos, solo la mediana.",
+    "Each graph has its own price scale.": "Cada gráfico tiene su propia escala de precios.",
+    "{names}: a complex of low buildings, not a tower.": "{names}: complejo de edificios bajos, no una torre.",
+    "{km:.1f} km {way} of the nearest one": "{km:.1f} km al {way} del más cercano",
+    "north": "norte",
+    "northeast": "noreste",
+    "east": "este",
+    "southeast": "sureste",
+    "south": "sur",
+    "southwest": "suroeste",
+    "west": "oeste",
+    "northwest": "noroeste",
+    "outlines drawn by {who}": "contornos dibujados por {who}"
+  },
+  "own_texts": {
+    "Adapted AMDC MAPS, 2024": "Adaptado de mapas de la AMDC, 2024",
+    "their prices are still under review": "sus precios aún están en revisión",
+    "STSS average minimum wage 2026, as reported by jibble.io": "salario mínimo promedio 2026 de la STSS, según jibble.io",
+    "BCH reference rate, end of April 2026, as reported by El Heraldo, 1 May 2026": "tasa de referencia del BCH, fin de abril de 2026, según El Heraldo, 1 de mayo de 2026",
+    "Main roads": "Calles principales",
+    "Overture Maps 2026-12-16.0 (Meta, Foursquare, Microsoft and others)": "Overture Maps 2026-12-16.0 (Meta, Foursquare, Microsoft y otros)"
+  },
+  "poster_story": {
+    "building": {
+      "labels": {
+        "title": "Una noche en los edificios de Tegucigalpa, Airbnb",
+        "subtitle": "Lo que cuesta un apartamento, edificio por edificio, {period}",
+        "graph_note": "Precio por noche, USD. Caja = la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja; línea con guiones = mediana de toda la ciudad. Solo edificios con {graph_from} apartamentos o más.",
+        "conclusion": "Cada hexágono es un edificio: {places} de ellos tienen {min_n} apartamentos o más, {apartments} en total.",
+        "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por anuncio (su mediana). Algunos hexágonos se movieron un poco para no tapar a otro. {off} apartamentos no tienen edificio conocido y cuentan solo para la ciudad.",
+        "few": "Otros {few} están en edificios con menos de {min_n}, que no se dibujan.",
+        "approximate": "Borde con guiones: {n} edificios ubicados solo por colonia, no en su posición exacta.",
+        "named": "Con nombre: los que tienen {named} o más.",
+        "approximate_one": "Borde con guiones: {n} edificio ubicado solo por colonia, no en su posición exacta.",
+        "no_place": "Otros {no_place} están en edificios conocidos sin posición en el mapa."
+      },
+      "boxes": {
+        "most": {
+          "kicker": "Donde más puertas se abren",
+          "text": "{n} apartamentos, con un precio mediano de ${price} por noche. En toda la ciudad, ${city price}."
+        },
+        "highest": {
+          "kicker": "El precio más alto",
+          "text": "${price} por noche, en {n} apartamentos. En toda la ciudad, ${city price}."
+        },
+        "lowest": {
+          "kicker": "El precio más amable",
+          "text": "${price} por noche, en {n} apartamentos. En toda la ciudad, ${city price}."
+        }
+      }
+    },
+    "labels": {
+      "title": "Una noche en Tegucigalpa, Airbnb",
+      "subtitle": "Lo que cuesta un apartamento, colonia por colonia, {period}",
+      "colour": "UNA NOCHE",
+      "size": "APARTAMENTOS",
+      "graph": "Los números detrás de los hexágonos",
+      "graph_note": "Precio por noche, USD. Caja = la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja; línea con guiones = mediana de toda la ciudad. Solo colonias con {graph_from} apartamentos o más.",
+      "city": "Toda la ciudad",
+      "locator": "LA CIUDAD",
+      "conclusion": "Cada hexágono es una colonia: {places} de ellas tienen {min_n} apartamentos o más, {apartments} en total.",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por anuncio (su mediana). Algunos hexágonos se movieron un poco para no tapar a otro. {off} apartamentos no tienen colonia en el mapa y cuentan solo para la ciudad.",
+      "few": "Otros {few} están en colonias con menos de {min_n}, que no se dibujan.",
+      "named": "Con nombre: las que tienen {named} o más.",
+      "moved": "Punto negro pequeño = el lugar real de un hexágono que se movió.",
+      "points": "Donde hay {n} apartamentos o menos, solo la mediana."
+    },
+    "boxes": {
+      "Name of a neighborhood": {
+        "kicker": "Donde más puertas se abren",
+        "text": "{n} apartamentos, con un precio mediano de ${price} por noche. En toda la ciudad, ${city price}."
+      },
+      "Name of another one": {
+        "kicker": "La colonia con vista",
+        "text": "{View} de cada 100 títulos prometen una vista. En toda la ciudad, {city View}. Una noche: ${price}."
+      }
+    }
+  },
+  "poster_petals": {
+    "places": {
+      "US Embassy": "la Embajada de EE. UU.",
+      "Multiplaza": "Multiplaza",
+      "City Mall": "City Mall",
+      "Cascadas Mall": "Cascadas Mall",
+      "Civic center": "el Centro Cívico Gubernamental",
+      "Historic center": "el Centro Histórico",
+      "University": "la UNAH",
+      "Toncontín": "el aeropuerto Toncontín"
+    },
+    "labels": {
+      "title": "Airbnb alrededor de {focus}",
+      "subtitle": "En qué dirección están los apartamentos y cuánto cuesta una noche, {period}",
+      "how_to_read": "Siga la línea de puntos de cada pétalo a su texto: número de apartamentos, precio mediano de una noche y colonias principales. Pétalo más largo = más apartamentos, no más lejos.",
+      "how_to_read_buildings": "Siga la línea de puntos de cada pétalo a su texto: número de apartamentos, precio mediano de una noche y edificios principales con su distancia.\nPétalo más largo = más apartamentos, no más lejos: los cuadros negros muestran dónde están esos edificios.\nLas distancias son en línea recta. Por la calle es más lejos, y con las lomas se tarda más.",
+      "no_building": "En cursiva: colonias, donde no se conoce ningún edificio con {least} apartamentos o más.",
+      "directions": [
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "ESE",
+        "SE",
+        "SSE",
+        "S",
+        "SSO",
+        "SO",
+        "OSO",
+        "O",
+        "ONO",
+        "NO",
+        "NNO"
+      ],
+      "directions_long": [
+        "Norte",
+        "Noreste",
+        "Este",
+        "Sureste",
+        "Sur",
+        "Suroeste",
+        "Oeste",
+        "Noroeste"
+      ],
+      "tip": "{dir}\n{n} aptos · ${price}",
+      "tip_no_price": "{dir}\n{n} aptos",
+      "centre": "{n} apartamentos de la misma colonia que {focus} no tienen dirección: están en la caja de la primera distancia.",
+      "distance": "¿Cuesta más una noche cuando está más cerca?",
+      "distance_note": "Precio por noche, USD, según la distancia en línea recta. Caja = la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja.",
+      "city": "Toda la ciudad",
+      "band_first": "menos de {b:g} km",
+      "band": "{a:g} a {b:g} km",
+      "band_last": "más de {a:g} km",
+      "conclusion": "A menos de {km:g} km de {focus}, la mitad de los apartamentos pide más de ${near_price} por noche. Más lejos, ${far_price}. De cada 100 apartamentos, {near} están así de cerca.",
+      "colour": "Precio mediano por noche, USD",
+      "no_price": "menos de {min_n}: sin precio",
+      "bivariate": {
+        "title": "Qué tan cerca, cuántos y cuánto: Airbnb alrededor de {focus}",
+        "subtitle": "Apartamentos por dirección y distancia, y cuánto cuesta una noche, {period}",
+        "how_to_read": "Cada pieza = una dirección y una distancia. Más oscuro = más apartamentos. Verde = precio más bajo, morado = medio, naranja = más alto.\nEn cada pieza: número de apartamentos y precio mediano de una noche. Cuadros negros = los edificios nombrados afuera. Una pieza más grande es más terreno, no más apartamentos.\nLas distancias son en línea recta. Por la calle es más lejos, y con las lomas se tarda más.",
+        "rings_across": "Apartamentos en la pieza",
+        "beyond": "{n} apartamentos están a {km} km o más y no salen en el mapa."
+      },
+      "homes": "colonias con apartamentos",
+      "spots": "los edificios nombrados aquí, en su lugar real",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por anuncio (su mediana). {exact} apartamentos se miden desde su edificio, {approx} desde un punto dentro de su colonia; {off} no tienen lugar conocido y solo cuentan en toda la ciudad. En línea recta, no por calle: 15 minutos pueden ser una hora.",
+      "tip_one": "{dir}\n1 apto",
+      "conclusion_few": "De cada 100 apartamentos, {near} están a menos de {km:g} km de {focus}.",
+      "lure_title": "La cercanía es el gancho",
+      "lure": "Los anfitriones atraen diciendo que están cerca de algo, aquí {focus}: {n} títulos lo dicen. A menos de {km:g} km, {near} de cada 100; más lejos, {far}.",
+      "size_title": "¿Más cerca o solo más grandes?",
+      "size_note": "Precio por noche, USD, según los dormitorios. Caja = la mitad central de los precios; línea y número = mediana; bigotes = hasta {whis} veces el largo de la caja; – = menos de {min_n} apartamentos.",
+      "near": "a menos de {km:g} km de {focus}",
+      "far": "más lejos",
+      "all_sizes": "Todos los tamaños",
+      "sizes": {
+        "1": "1 dormitorio",
+        "2": "2 dormitorios",
+        "3+": "3 o más"
+      },
+      "size_yes": "Con los mismos dormitorios, los más cercanos siguen pidiendo más.",
+      "size_mixed": "Con los mismos dormitorios, los más cercanos piden más en {more} de {of} tamaños.",
+      "size_no": "Con los mismos dormitorios, los más cercanos no piden más.",
+      "size_few": "No hay suficientes apartamentos de cada tamaño para comparar.",
+      "gap_more": "{size}: ${gap} más",
+      "gap_less": "{size}: ${gap} menos",
+      "size_limit": "Esto no demuestra que {focus} sea la razón: también pueden cambiar otras cosas, como qué tan nuevos son los edificios.",
+      "size_chance": "Con {sizes}, la diferencia todavía podría ser casualidad: hay pocos edificios y colonias.",
+      "size_chance_all": "Hay pocos edificios y colonias, así que estas diferencias todavía podrían ser casualidad.",
+      "lure_title_few": "Aquí la cercanía no es el gancho",
+      "lure_few": "Pocos anfitriones dicen que están cerca de {focus}: {n} títulos lo dicen. A menos de {km:g} km, {near} de cada 100; más lejos, {far}.",
+      "without": "sin {names}",
+      "left_out": "Se dejó fuera a propósito, para comparar: {names}.",
+      "sizes_long": {
+        "1": "1 dormitorio",
+        "2": "2 dormitorios",
+        "3+": "3 dormitorios o más"
+      },
+      "gap_same": "{size}: lo mismo",
+      "centre_one": "{n} apartamento de la misma colonia que {focus} no tiene dirección: está en la caja de la primera distancia."
+    }
+  },
+  "poster_types": {
+    "labels": {
+      "title": "Todas las puertas de Tegucigalpa, Airbnb",
+      "subtitle": "{n} lugares donde quedarse, por tipo, y cuánto cuesta una noche, {period}",
+      "how_to_read": "Un hexágono = una colonia. Más grande = más anuncios, con la misma escala en todos los mapas. Color = precio mediano por noche.",
+      "count": "{n} anuncios, {share} de cada 100",
+      "colour": "Precio mediano por noche, USD",
+      "no_price": "menos de {min_n}: sin precio",
+      "box": "¿Cuánto cuesta una noche en cada tipo?",
+      "box_note": "Precio por noche, USD. Caja = la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja. Sin caja = menos de {min_n} anuncios.",
+      "table": "¿Qué puerta abre cada colonia?",
+      "table_note": "Número de anuncios, en las {rows} colonias con más. Más oscuro = mayor parte de los anuncios de esa colonia.",
+      "size": "Anuncios",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por anuncio (su mediana). El tipo es el que muestra Airbnb. {off} anuncios no tienen colonia en el mapa; {outside} quedan fuera del recuadro. Algunos hexágonos se movieron un poco para no tapar a otro.",
+      "others": "No se muestran {n} anuncios de otros tipos."
+    }
+  },
+  "poster_beds": {
+    "names": {
+      "Studio": "Estudios",
+      "1": "1 dormitorio",
+      "2": "2 dormitorios",
+      "3+": "3 o más"
+    },
+    "labels": {
+      "title": "Cuánto espacio para una noche, Airbnb",
+      "subtitle": "{n} apartamentos en Tegucigalpa, por número de dormitorios, {period}",
+      "how_to_read": "Un hexágono = una colonia. Más grande = más apartamentos, con la misma escala en todos los mapas. Color = precio mediano por noche.",
+      "count": "{n} apartamentos, {share} de cada 100",
+      "colour": "Precio mediano por noche, USD",
+      "no_price": "menos de {min_n}: sin precio",
+      "box": "¿Cuánto suma cada dormitorio?",
+      "box_note": "Precio por noche, USD. Caja = la mitad central de los precios; línea = mediana; bigotes = hasta {whis} veces el largo de la caja. Sin caja = menos de {min_n} apartamentos.",
+      "table": "¿Qué tamaño ofrece cada colonia?",
+      "table_note": "Número de apartamentos, en las {rows} colonias con más. Más oscuro = mayor parte de los apartamentos de esa colonia.",
+      "size": "Apartamentos",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Precios pedidos en páginas de Airbnb recopiladas a mano, no reservas. Un valor por apartamento (su mediana). Los dormitorios son los que dice el anuncio. {off} apartamentos no tienen colonia en el mapa; {outside} quedan fuera del recuadro. Algunos hexágonos se movieron un poco para no tapar a otro.",
+      "others": "{n} apartamentos no dicen cuántos dormitorios tienen.",
+      "others_one": "{n} apartamento no dice cuántos dormitorios tiene."
+    }
+  },
+  "poster_ratings": {
+    "labels": {
+      "title": "Donde los huéspedes se sienten en casa, Airbnb",
+      "subtitle": "Cómo califican los huéspedes {n} apartamentos con {min_reviews} reseñas o más en Tegucigalpa, {period}",
+      "how_to_read": "Un hexágono = una colonia. Más grande = más apartamentos calificados. Más oscuro = mejor calificación, de 5.",
+      "colour": "Calificación mediana, de 5",
+      "few": "menos de {min_n}: sin calificación",
+      "size": "Apartamentos calificados",
+      "buildings": "¿Cómo califican los huéspedes cada edificio?",
+      "buildings_note": "Cada punto es un apartamento. Línea negra y número = calificación mediana. A la derecha, el precio mediano por noche según los dormitorios, USD; – = menos de {min_n} apartamentos.",
+      "below": "{n} apartamentos con menos de {low} no se dibujan, pero cuentan en las medianas.",
+      "bed_1": "1 dorm.",
+      "bed_2": "2 dorm.",
+      "bed_3": "{top}+ dorm.",
+      "rated": "{n} calificados",
+      "price": "¿Una mejor calificación cuesta más?",
+      "price_note": "Precio por noche, USD. Caja = la mitad central de los precios; línea y número = mediana; bigotes = hasta {whis} veces el largo de la caja. Sin caja = menos de {min_n} apartamentos.",
+      "group_low": "menos de {b}",
+      "group": "{a} a {b}",
+      "group_top": "{a}",
+      "group_none": "menos de {min_reviews} reseñas",
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas: puede haber más. Calificaciones como las muestra Airbnb, la más reciente de cada apartamento; solo los que tienen {min_reviews} reseñas o más. Los huéspedes califican al anfitrión tanto como el lugar, y casi todas las calificaciones son altas, así que las diferencias pequeñas dicen poco. Los precios son los pedidos, un valor por apartamento (su mediana). Páginas recopiladas a mano.",
+      "off": "{n} apartamentos calificados no tienen colonia en el mapa.",
+      "outside": "{n} quedan fuera del recuadro.",
+      "below_one": "{n} apartamento con menos de {low} no se dibuja, pero cuenta en las medianas.",
+      "off_one": "{n} apartamento calificado no tiene colonia en el mapa.",
+      "outside_one": "{n} queda fuera del recuadro."
+    }
+  },
+  "poster_attractors": {
+    "labels": {
+      "title": "Donde la ciudad cobra vida, Airbnb",
+      "subtitle": "{n} lugares para comer, comprar y cuidar la salud, y los edificios donde se hospedan los visitantes, {period}",
+      "how_to_read": "Hexágono más oscuro = más lugares. Cuadro negro = edificio con apartamentos en Airbnb. Estrella = lugar conocido.",
+      "legend": "Lugares en un hexágono de {m} m de ancho",
+      "groups": {
+        "eat": "Comer y beber",
+        "daily": "Día a día",
+        "health": "Salud"
+      },
+      "includes": {
+        "eat": "Restaurantes, comida rápida, food trucks, cafés, panaderías, postres y helados, bares.",
+        "daily": "Supermercados, pulperías y mercados, carnicerías, farmacias, bancos y cajeros, envío de dinero, lavanderías, gimnasios.",
+        "health": "Médicos, dentistas, clínicas, hospitales, laboratorios y otros servicios de salud. Las farmacias están en Día a día."
+      },
+      "count": "{n} lugares",
+      "conclusion": "La mitad de los apartamentos tiene más de {apartments} lugares a menos de {m} m, entre los que se ven en internet. La mitad de los puntos al azar de estas colonias, más de {ordinary}.",
+      "table": "¿Cuánto hay alrededor de los apartamentos?",
+      "table_note": "Lugares a menos de {m} m en línea recta, para el apartamento típico de las {rows} colonias con más apartamentos. Cada columna es su propia mediana, por eso pueden no sumar Todos.",
+      "neighborhood": "Colonia",
+      "apartments": "Aptos",
+      "all": "Todos",
+      "places_word": "Lugares",
+      "landmarks": {
+        "US Embassy": "Embajada de EE. UU.",
+        "Civic center": "Centro Cívico",
+        "Historic center": "Centro Histórico",
+        "University": "UNAH",
+        "Airport": "Aeropuerto"
+      },
+      "limits": "Solo anuncios disponibles en internet para las fechas buscadas, y solo la presencia digital de los negocios (Overture Maps), no todos los de la zona: puede haber más de ambos. Una colonia que parece vacía puede ser solo menos visible. No se usaron {default} lugares que comparten un punto genérico con otros. En línea recta, no por calle, y cerca no significa fácil de caminar. {off} apartamentos no tienen lugar conocido. Puntos al azar: {random}, dentro de las colonias con apartamentos.",
+      "missing": "No se dibujan los edificios sin posición exacta: {names}."
+    }
+  },
+  "downstairs": {
+    "title": "¿Qué hay al bajar?",
+    "subtitle": "Lo que los huéspedes tienen al alcance en {n} edificios con Airbnb de Tegucigalpa, medido por las calles",
+    "sources": "Airbnb: páginas de búsqueda recopiladas a mano, 2026. Lugares: Overture Maps 2026-12-16.0 (Meta, Foursquare, Microsoft y otros). Calles: © colaboradores de OpenStreetMap, vía SDG9-HND-NETWORKS.",
+    "names": {
+      "Eat and drink": "Comer y beber",
+      "Daily needs": "Día a día",
+      "Health care": "Salud",
+      "Restaurants": "Restaurantes",
+      "Coffee & bakery": "Café y pan",
+      "Bars": "Bares",
+      "Food shops": "Súper y pulperías",
+      "Pharmacies": "Farmacias",
+      "Banks": "Bancos",
+      "Laundry": "Lavandería",
+      "Gyms": "Gimnasios",
+      "US Embassy": "Embajada de EE. UU."
+    }
+  },
+  "chart_uid_box": {
+    "labels": {
+      "source": "Fuente: páginas de búsqueda de Airbnb recopiladas a mano, 2026. Precios pedidos, no reservas; un valor por anuncio y mes.",
+      "title": "Precio por noche en Airbnb, por mes y colonia",
+      "title_building": "Precio por noche en Airbnb, por mes y edificio",
+      "title_bedrooms": "Precio por noche en Airbnb, por mes y dormitorios",
+      "title_building_x_bedrooms": "Precio por noche en Airbnb, por edificio y dormitorios",
+      "subtitle": "{type}, USD por noche, un valor por anuncio. Caja = la mitad central de los anuncios; línea negra = mediana; bigotes = hasta {whis} veces el largo de la caja.\nn = anuncios. Meses como aa_mm.",
+      "dots_note": " Puntos huecos = más allá de los bigotes; con menos de {min_n} anuncios, solo puntos.",
+      "public_note": " Con menos de {min_n} anuncios, solo se muestra cuántos hay.",
+      "cut_note": " ▲ = anuncios de más de ${top}, sin dibujar.",
+      "city_panel": "Todas las colonias",
+      "city_panel_building_x_bedrooms": "Todos los edificios conocidos",
+      "city_panel_bedrooms": "Todos los tamaños",
+      "city_panel_building": "Todos los edificios conocidos",
+      "y_axis": "USD por noche"
+    }
+  },
+  "chart_uid_series": {
+    "labels": {
+      "source": "Fuente: páginas de búsqueda de Airbnb recopiladas a mano, 2026. Precios pedidos, no reservas; un valor por anuncio y mes.",
+      "title": "Precio mediano por noche en Airbnb, por colonia",
+      "subtitle": "{type}. Azul = mediana de la colonia ese mes, USD por noche; gris punteado = ciudad (mediana de las colonias).\nNúmeros pequeños = anuncios detrás de cada punto. Meses como aa_mm.",
+      "y_axis": "USD por noche",
+      "uid_line": "Mediana de la colonia",
+      "reference_line": "Ciudad (mediana de las colonias)"
+    }
+  },
+  "chart_box_type_month": {
+    "labels": {
+      "source": "Fuente: páginas de búsqueda de Airbnb recopiladas a mano, 2026. Precios pedidos, no reservas; un valor por anuncio y mes.",
+      "title": "Precio por noche en Airbnb entre las colonias",
+      "subtitle": "Por mes y tipo de propiedad. Cada punto = una colonia (su promedio de ese mes, USD por noche);\ncaja = la mitad central de las colonias, línea = mínimo a máximo, n = número de colonias.",
+      "y_axis": "USD por noche",
+      "median_line": "Mediana de las colonias",
+      "range_line": "Mínimo a máximo",
+      "below": "Más bajo de lo usual (< promedio − 1 DE)",
+      "typical": "Usual",
+      "above": "Más alto de lo usual (> promedio + 1 DE)"
+    }
+  },
+  "poster_recurrence": {
+    "labels": {
+      "title": "Puertas que se abren, puertas que se quedan",
+      "subtitle": "{n} apartamentos de Airbnb en Tegucigalpa: nuevos, los que se quedan y los que no volvieron, {period}",
+      "conclusion": "De cada 100 apartamentos, {stayed} se quedan, {new} son nuevos, {gone} no volvieron a estar disponibles y {while} lo estuvieron solo un tiempo.",
+      "conclusion_still": "De cada 100 apartamentos, {stayed} se quedan y {new} son nuevos; {gone} no volvieron a estar disponibles, pero unos {still} quizá siguen ahí.",
+      "groups": {
+        "stayed": "Se quedan",
+        "new": "Nuevos",
+        "gone": "No volvieron a estar disponibles",
+        "while": "Solo un tiempo"
+      },
+      "definitions": "Se quedan = vistos en {early} o antes, y otra vez en {late} o después. Nuevos = vistos por primera vez en {new_from} o después. No volvieron a estar disponibles = vistos por última vez en {before_late} o antes. Solo un tiempo = las dos cosas.",
+      "months": "¿Cuántos aparecen y cuántos no vuelven a estar disponibles?",
+      "months_note": "Arriba: apartamentos vistos cada mes; en dorado, por primera vez. Abajo: vistos por última vez. Antes de {start} la búsqueda era otra y mostraba menos, por eso esos meses están pálidos. Los primeros {gap} meses de esta búsqueda no tienen nuevos, y los últimos {gap} no tienen últimos: es muy pronto para saberlo.",
+      "found": "hallados",
+      "found_note": "Hallados = de los apartamentos que existían (vistos antes y después de ese mes), cuántos de cada 100 vimos. Cuanto más bajo, menos significa una ausencia.",
+      "times": "¿En cuántos meses se vio cada uno?",
+      "times_note": "Apartamentos, según el número de meses en que se vieron, de los {k} desde {start}.",
+      "times_axis": "meses",
+      "map_new": "¿Dónde aparecen los nuevos?",
+      "map_gone": "¿Dónde no volvieron a estar disponibles?",
+      "map_note": "Hexágono más grande = más apartamentos; el número dice cuántos. Más oscuro = mayor parte de esa colonia.",
+      "price": "¿Los nuevos piden más?",
+      "price_note": "Precio por noche, USD, comparado con los del mismo mes. Caja = la mitad central de los precios; número = mediana; línea con guiones = todos.",
+      "table": "Colonias",
+      "table_b": "Edificios",
+      "table_note": "Precios: mediana por noche; – = menos de {min_n}.",
+      "columns": {
+        "total": "Todos",
+        "stayed": "Se\nquedan",
+        "new": "Nuevos",
+        "gone": "No dispo-\nnibles",
+        "while": "Solo un\ntiempo",
+        "price_new": "$ nuevos",
+        "price_gone": "$ no dispo-\nnibles"
+      },
+      "limits": "No volver a estar disponible no significa que cerró: Airbnb solo muestra lo que está libre en las fechas buscadas, así que puede estar alquilado, o la búsqueda no lo mostró. Nuevo no significa construido ni abierto ese mes. Solo anuncios disponibles en internet para las fechas buscadas, de páginas de Airbnb recopiladas a mano.",
+      "off_one": "{n} apartamento no tiene colonia en el mapa y cuenta solo para la ciudad.",
+      "off": "{n} apartamentos no tienen colonia en el mapa y cuentan solo para la ciudad.",
+      "missed": "La búsqueda no los muestra todos cada mes: de los {n_gone} que no volvieron a estar disponibles, unos {still} quizá siguen ahí, tal vez alquilados; de los {n_new} nuevos, unos {old} quizá son más antiguos."
+    }
+  }
+}

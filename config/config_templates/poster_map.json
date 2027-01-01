@@ -1,0 +1,113 @@
+{
+  "_about": "Config for scripts/poster_map.py: a poster made of one or more panels (maps and graphs). Price rules come from the aggregation config.",
+  "city": "TGU",
+  "input": "data/input/{city}",
+  "locator": {
+    "file": "your_city.gpkg",
+    "source": "Who made this layer, year"
+  },
+  "config_version": "1.0.0",
+  "gis": {
+    "folder": "path/to/your/map/layers",
+    "file": "neighborhoods.geojson",
+    "layer": "neighborhoods",
+    "join_column": "SDG11UID",
+    "source": "Who made this layer, year",
+    "_about": "file: one polygon per neighborhood; join_column: its code, the same as in your tables",
+    "extra_layers": [],
+    "_extra_layers": "drawn on every map, in this order: {\"file\": \"roads.gpkg\", \"layer\": null, \"name\": \"Main roads\", \"color\": \"#8a857a\", \"width\": 1.0, \"label_column\": null, \"source\": \"OpenStreetMap contributors, 2026-06-19\"}"
+  },
+  "period": {
+    "year": "2026",
+    "by": "year",
+    "skip_months": [],
+    "_about": "by: year = one poster for the year; month = one poster per month, all with the same colours and circle sizes. skip_months: months not used, with the reason in skip_reason.",
+    "skip_reason": "their prices are still under review"
+  },
+  "panels": [
+    {
+      "show": "map",
+      "type": "Apartment"
+    },
+    {
+      "show": "box",
+      "type": "Apartment"
+    },
+    {
+      "show": "map",
+      "type": "House"
+    },
+    {
+      "show": "box",
+      "type": "House"
+    }
+  ],
+  "_panels": "filled left to right, then down. show: map | box (price per listing) | bar (number of listings) | trend (median price by month). type: a group of property_type_groups.csv, or ALL.",
+  "columns": 2,
+  "all_label": "ALL",
+  "exclude_uid": "NO_UID",
+  "min_listings": 5,
+  "max_rows": 14,
+  "whisker_iqr": 1.5,
+  "palette": {
+    "library": "catalogs/palettes_custom.yaml",
+    "spec": "custom:morado_crema"
+  },
+  "class_step_usd": 10,
+  "map": {
+    "metric_crs": "EPSG:32616",
+    "pad_share": 0.05,
+    "circle_max_pt": 44
+  },
+  "style": {
+    "surface": "#fcfaf5",
+    "text_primary": "#1c1a17",
+    "text_secondary": "#5a564f",
+    "grid": "#e2ded5",
+    "no_data": "#efece4",
+    "outline": "#c9c3b6",
+    "width_in": 24,
+    "panel_height_in": 9,
+    "font_size": 15,
+    "dpi": 200
+  },
+  "labels": {
+    "title": "Where Tegucigalpa Welcomes Its Guests",
+    "subtitle": "Airbnb asking prices by neighborhood, {period}",
+    "how_to_read": "Darker = higher median price per night. Bigger circle = more listings.",
+    "numbers": "The numbers match the graph of the same type.",
+    "types": {
+      "ALL": "All types",
+      "Apartment": "Apartments",
+      "House": "Houses",
+      "Room": "Rooms",
+      "Hotel": "Hotels"
+    },
+    "map": "{type}: median price per night",
+    "box": "{type}: price per night, USD",
+    "bar": "{type}: number of listings (median price)",
+    "trend": "{type}: median price by month, USD",
+    "box_note": "Boxes: middle half of the listings; line = median; whiskers = up to {whis} × IQR; listings beyond them are not drawn.",
+    "all_row": "Whole city",
+    "few": "fewer than {min_n} listings: no price shown",
+    "none": "no listings captured",
+    "limits": "Asking prices from Airbnb search pages gathered by hand, not bookings. One value per listing (its median over the months used)."
+  },
+  "signature": {
+    "author": "Your Name",
+    "orcid": "0000-0000-0000-0000",
+    "logo": null
+  },
+  "cite": null,
+  "output": {
+    "dir": "tables/{city}/airbnb/posters",
+    "stem": "poster_{city}_{period}",
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "encoding": "utf-8-sig"
+  },
+  "wages": "config/wages.json",
+  "cities": {}
+}

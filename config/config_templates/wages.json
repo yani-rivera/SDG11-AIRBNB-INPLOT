@@ -1,0 +1,20 @@
+{
+  "_about": "Minimum wage and exchange rate by year, for the affordability line and axis of scripts/poster_map.py. Write your own numbers and sources, then set enabled to true. hnl_per_usd = units of your currency for one US dollar.",
+  "config_version": "1.0.0",
+  "enabled": false,
+  "days_per_month": 30,
+  "years": {
+    "2026": {
+      "monthly_wage": 1000.0,
+      "wage_name": "average minimum wage",
+      "wage_source": "Who publishes the wage, year",
+      "hnl_per_usd": 25.0,
+      "fx_source": "Who publishes the exchange rate, date"
+    }
+  },
+  "labels": {
+    "line": "At the {wage_name} (L{monthly:,.0f} a month), one night costs {parts}.",
+    "part": "{days:.1f} days of work in {type} (${usd:.0f})",
+    "axis": "days of work at the {wage_name}"
+  }
+}

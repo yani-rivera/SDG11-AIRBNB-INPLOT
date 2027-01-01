@@ -1,0 +1,9 @@
+{
+  "_about": "The city and country above the title of every poster. The key is the city code: city in poster_map.json, or --city. For a new city, add a line with its code.",
+  "written_for": "Tegucigalpa",
+  "_written_for": "the titles and texts of the configs say this city; on a poster of another city, its name takes the place of this one",
+  "cities": {
+    "TGU": {"city": "Tegucigalpa", "country": "Honduras"},
+    "SPS": {"city": "San Pedro Sula", "country": "Honduras"}
+  }
+}

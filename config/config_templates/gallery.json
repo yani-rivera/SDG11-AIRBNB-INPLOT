@@ -1,0 +1,95 @@
+{
+  "_about": "The gallery of the README, made by scripts/make_gallery.py. name = the picture in docs/images; command = what draws it; text = the question it answers; read = how to read it.",
+  "folder": "docs/images",
+  "width_px": 1400,
+  "groups": [
+    {"title": "What a night costs", "posters": [
+      {"name": "story", "title": "A Night in Tegucigalpa", "command": "scripts/poster_story.py",
+       "text": "What does an apartment cost in each neighborhood, and what do its hosts say about it?",
+       "read": "One hexagon is one neighborhood. Bigger = more apartments; colour and number = median price of a night. The boxplots show how much prices vary inside each one."},
+      {"name": "story_buildings", "title": "A Night in the Buildings of Tegucigalpa", "command": "scripts/poster_story.py --by-building",
+       "text": "The same question, building by building.",
+       "read": "One hexagon is one building. A dashed edge = it is placed only by its neighborhood, not at its exact position."},
+      {"name": "map_panels", "title": "Prices by neighborhood", "command": "scripts/poster_map.py",
+       "text": "Where are the prices higher and lower? The panels are chosen in the config: maps, boxplots, bars or the trend by month.",
+       "read": "Darker neighborhood = higher median price. Bigger circle = more listings. The numbers match the graph."},
+      {"name": "map_buildings", "title": "The Buildings Where Tegucigalpa Welcomes Its Guests", "command": "scripts/poster_map.py --by-building",
+       "text": "Which buildings have most apartments, and what do they ask?",
+       "read": "One circle is one building. Its number matches its row in the boxplots."}
+    ]},
+    {"title": "How many, and where", "posters": [
+      {"name": "hexagons", "title": "Where the City Opens Its Doors", "command": "scripts/poster_map.py --hexagons",
+       "text": "Where are the listings of every kind?",
+       "read": "Stronger colour = more listings. Every hexagon shows the total of its neighborhood, not of that exact spot."},
+      {"name": "bivariate", "title": "Many Doors, Many Prices", "command": "scripts/poster_map.py --hexagons --bivariate",
+       "text": "Are the neighborhoods with most apartments also the most expensive?",
+       "read": "Darker = more listings. Green = lower price, purple = middle, orange = higher."},
+      {"name": "skyline_price", "title": "The Skyline of a Night in Tegucigalpa", "command": "scripts/poster_map.py --hexagons --3d",
+       "text": "The city as a skyline of prices.",
+       "read": "Height and number on top = median price of a night; each line on a column = $10. Colour = number of listings."},
+      {"name": "skyline_listings", "title": "The Towers of Welcome", "command": "scripts/poster_map.py --hexagons --3d --swap",
+       "text": "The same skyline the other way round: here the height is how many apartments there are.",
+       "read": "Height = number of listings; each line on a column = 25. Colour = median price. Numbers on top: listings · price."},
+      {"name": "types", "title": "Every Door in Tegucigalpa", "command": "scripts/poster_types.py",
+       "text": "Apartments, houses, rooms and hotels, side by side.",
+       "read": "Bigger hexagon = more listings, on the same scale in every map. Colour = median price."},
+      {"name": "beds", "title": "How Much Room for a Night", "command": "scripts/poster_types.py --beds",
+       "text": "Apartments by number of bedrooms, so that prices are compared between homes of the same size.",
+       "read": "As in the poster above, with one map for each number of bedrooms."}
+    ]},
+    {"title": "What is around", "posters": [
+      {"name": "petals_multiplaza", "title": "Airbnb Around Multiplaza", "command": "scripts/poster_petals.py --focus Multiplaza",
+       "text": "In which direction are the apartments from one place, and does a night cost more when it is closer?",
+       "read": "Longer petal = more apartments in that direction, not farther away. A dotted line joins each petal to its number, price and main buildings."},
+      {"name": "rings_multiplaza", "title": "How Near, How Many, How Much: Airbnb Around Multiplaza", "command": "scripts/poster_petals.py --focus Multiplaza --bivariate",
+       "text": "How many apartments are there at each distance and direction, and what do they ask?",
+       "read": "Each piece is one direction and one distance. Darker = more apartments; green = lower price, purple = middle, orange = higher. A bigger piece is more land, not more apartments."},
+      {"name": "petals_embassy", "title": "Airbnb Around the US Embassy", "command": "scripts/poster_petals.py --focus \"US Embassy\"",
+       "text": "The same flower, seen from the US Embassy.",
+       "read": "As above. Any place of config/poster_petals.json can be the centre."},
+      {"name": "attractors", "title": "Where the City Comes Alive", "command": "scripts/poster_attractors.py",
+       "text": "How many places to eat, shop and get care are there around the apartments?",
+       "read": "Darker hexagon = more places with a digital presence (Overture Maps), not every business. Black square = a building with apartments. The table counts the places less than 800 m away, in a straight line."},
+      {"name": "ripples", "title": "Ripples Between the Towers", "command": "scripts/poster_map.py --by-building --waves",
+       "text": "How close are the towers to each other?",
+       "read": "Each building sends out rings. Where the rings of two buildings cross, they are near. Dashed = approximate position."}
+    ]},
+    {"title": "What hosts say, and what guests think", "posters": [
+      {"name": "lures", "title": "Sweet Talk: What Hosts Promise", "command": "scripts/poster_lures.py",
+       "text": "Which words do hosts use in their titles: a place nearby, something the home has, or a sweet word?",
+       "read": "Colour on the map = the kind of promise each neighborhood makes most. The table says how many in 100 apartments make each one."},
+      {"name": "ratings", "title": "Where Guests Feel at Home", "command": "scripts/poster_ratings.py",
+       "text": "How do guests rate each neighborhood and each building, and does a higher price come with a better rating?",
+       "read": "Darker green = better median rating. Most ratings are high, so small differences mean little."}
+    ]},
+    {"title": "What is within reach", "posters": [
+      {"name": "downstairs", "title": "What's Downstairs", "command": "scripts/run_downstairs.py",
+       "text": "What can a guest reach on foot from each building?",
+       "read": "Dark purple streets = up to 400 m; light purple = up to 800 m, along the streets. The table counts the places within 800 m, and the last row is an ordinary street of the city. Stars are landmarks and yellow diamonds are malls, with the stores of their own directory: they are not counted."},
+      {"name": "on_foot", "title": "Everything You Need, on Foot", "command": "scripts/poster_on_foot.py",
+       "text": "Is there a supermarket, a pharmacy or a café within a 10-minute walk of each building? Run it after What's Downstairs.",
+       "read": "A tick = there is at least one. A line = none, checked by a person. A question mark = not found yet. The buildings are in alphabetical order: it is not a ranking."}
+    ]},
+    {"title": "Month by month", "posters": [
+      {"name": "box_neighborhoods", "title": "Prices by month and neighborhood", "command": "scripts/chart_uid_box.py",
+       "text": "How much do prices vary inside each neighborhood, and do they change with the months?",
+       "read": "Box = middle half of the listings; black line = median; n = listings. With --by building, --by bedrooms or --by building_x_bedrooms, one panel for each of those."},
+      {"name": "series_neighborhoods", "title": "The typical night, neighborhood by neighborhood", "command": "scripts/chart_uid_series.py",
+       "text": "Is a neighborhood above or below the rest of the city?",
+       "read": "Blue = its median price that month; dashed grey = the middle neighborhood of the city. Small numbers = listings behind each point: with few, the line moves easily."},
+      {"name": "box_types", "title": "Prices across neighborhoods, by type", "command": "scripts/chart_box_type_month.py",
+       "text": "How different are the neighborhoods from each other, for each type of home?",
+       "read": "Each box is made of neighborhoods, not of listings. Blue or orange = a month lower or higher than usual."}
+    ]}
+  ],
+  "_held": "not drawn by make_posters.py nor shown in the README; each one can still be made with its own command",
+  "held": [
+    {"title": "Everything Within Reach, Airbnb", "command": "scripts/rate.py", "why": "it ranks the buildings, and Overture covers some areas much less than others"},
+    {"title": "Doors That Open, Doors That Stay", "command": "scripts/poster_recurrence.py", "why": "the area searched changed from month to month in 2026"}
+  ],
+  "_sets": "for scripts/make_posters.py: one poster per building or neighborhood, each set in its own folder. They are not in the README",
+  "sets": [
+    {"name": "buildings", "title": "What Blooms Inside and Around, by building", "command": "scripts/poster_roses.py --by building"},
+    {"name": "neighborhoods", "title": "What Blooms in each neighborhood", "command": "scripts/poster_roses.py --by neighborhood"}
+  ]
+}

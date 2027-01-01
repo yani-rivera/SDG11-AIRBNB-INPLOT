@@ -1,0 +1,64 @@
+{
+  "_about": "Config for scripts/chart_box_type_month.py — monthly distribution of nightly price ACROSS NEIGHBORHOODS (SDG11UIDs), one panel per type_group, in the style of the SDG-6 water Figure 6.",
+  "config_version": "2.0.0",
+  "types": [
+    "Apartment",
+    "House",
+    "Room",
+    "Others"
+  ],
+  "include_all_panel": true,
+  "all_label": "ALL",
+  "unit": {
+    "_about": "Each box point is one SDG11UID: its uid_stat over that month's listings.",
+    "uid_stat": "mean",
+    "min_listings_per_uid": 1,
+    "exclude_uid": "NO_UID"
+  },
+  "min_uids_per_month": 3,
+  "share_y": true,
+  "classes": {
+    "_about": "Box colour: month median vs mean +/- sd_multiplier x SD of the panel's monthly medians.",
+    "sd_multiplier": 1.0,
+    "colors": {
+      "below": "#2a78d6",
+      "typical": "#c9c8c2",
+      "above": "#eb6834"
+    },
+    "labels": {
+      "below": "Below typical (< mean − 1 SD)",
+      "typical": "Typical",
+      "above": "Above typical (> mean + 1 SD)"
+    }
+  },
+  "y_max": null,
+  "style": {
+    "surface": "#fcfcfb",
+    "text_primary": "#0b0b0b",
+    "text_secondary": "#52514e",
+    "grid": "#e4e3df",
+    "font_size": 10,
+    "panel_width_in": 8.5,
+    "panel_height_in": 2.1,
+    "dpi": 200
+  },
+  "labels": {
+    "source": "Source: Airbnb search pages gathered by hand, 2026. Asking prices, not bookings; one value per listing and month.",
+    "title": "Airbnb nightly price across neighborhoods",
+    "subtitle": "By month and property type. Each point = one SDG11UID (its mean USD per night that month);\nbox = middle 50% of UIDs, line = min–max, n = number of UIDs.",
+    "y_axis": "USD per night",
+    "n_label": "n=",
+    "median_line": "Median of UIDs",
+    "range_line": "Min–max"
+  },
+  "output": {
+    "dir": "output/charts/{city}",
+    "stem": "box_uid_price_type_month_{city}",
+    "formats": [
+      "png",
+      "svg"
+    ],
+    "write_stats_csv": true,
+    "encoding": "utf-8-sig"
+  }
+}

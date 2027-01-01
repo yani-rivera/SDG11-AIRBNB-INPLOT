@@ -1,0 +1,66 @@
+{
+  "_about": "Config for scripts/poster_story.py: one hexagon per neighborhood, and boxes that tell its story. GIS, style, months, exclusions and signature come from poster_map.json. The Spanish texts are in config/languages/es.json, poster_story.",
+  "config_version": "1.1.0",
+  "poster_config": "config/poster_map.json",
+  "lures_config": "config/poster_lures.json",
+  "type": "Apartment",
+  "palette": null,
+  "_palette": "null = the soft colours of the hexagon map; or source:name, e.g. custom:burdeos_crema",
+  "size_in": [24, 15.5],
+  "largest_hexagon_pt": 92,
+  "name_from": 30,
+  "_name_from": "neighborhoods with at least this many listings get their name on the map; those with a text, and every row of the graph, always do",
+  "graph_from": 20,
+  "_graph_from": "neighborhoods with at least this many listings get a row in the graph",
+  "short_names": ["Colonia ", "Residencial "],
+  "box_border": false,
+  "_box_border": "true draws a border around each text",
+  "boxes": [
+    {"place": "Name of a neighborhood", "kicker": "The most doors open",
+     "text": "{n} apartments, at a median price of ${price} a night. In the whole city, ${city price}."},
+    {"place": "Name of another one", "at": "top left", "kicker": "The neighborhood with a view",
+     "text": "{View} of every 100 titles promise a view. In the whole city, {city View}. A night: ${price}."}
+  ],
+  "_boxes": "at: right (the usual), bottom left or top left. place: the neighborhood, as in your list, with or without 'Colonia'. In the text: {n} apartments, {price} median, and any promise of attractors.csv, e.g. {View} = how many in 100 titles. With 'city ' in front, the same for the whole city. The numbers fill themselves in; the words are yours, so check they are still true when the data changes.",
+  "building": {
+    "_about": "--by-building: these take the place of the settings with the same name. pick: the data chooses the building: most (apartments), highest or lowest (median price, among those in the graph). In the text: {n}, {price}, {neighborhood}, {city price}.",
+    "graph_from": 10,
+    "name_from": 5,
+    "boxes": [
+      {"pick": "most", "kicker": "The most doors open",
+       "text": "{n} apartments, at a median price of ${price} a night. In the whole city, ${city price}."},
+      {"pick": "highest", "kicker": "The highest price",
+       "text": "${price} a night, in {n} apartments. In the whole city, ${city price}."},
+      {"pick": "lowest", "kicker": "The gentlest price",
+       "text": "${price} a night, in {n} apartments. In the whole city, ${city price}."}
+    ],
+    "labels": {
+      "title": "A Night in the Buildings of Tegucigalpa, Airbnb",
+      "subtitle": "What an apartment costs, building by building, {period}",
+      "graph_note": "Price per night, USD. Box = the middle half; line = median; whiskers = up to {whis} × IQR; dashed line = median of the whole city. Only buildings with {graph_from} apartments or more.",
+      "conclusion": "Each hexagon is one building: {places} of them have {min_n} apartments or more, {apartments} in all.",
+      "limits": "Only listings offered online for the dates searched: there may be more. Asking prices from Airbnb pages gathered by hand, not bookings. One value per listing (its median). A hexagon may be moved a little so that it does not cover another. {off} apartments have no known building and count only for the city.",
+      "few": "{few} more are in buildings with fewer than {min_n}, which are not drawn.",
+      "approximate_one": "Dashed edge: {n} building placed only by neighborhood, not at its exact position.",
+      "no_place": "{no_place} more are in known buildings without a position on the map.",
+      "approximate": "Dashed edge: {n} buildings placed only by neighborhood, not at their exact position."
+    }
+  },
+  "labels": {
+    "title": "A Night in Tegucigalpa, Airbnb",
+    "subtitle": "What an apartment costs, neighborhood by neighborhood, {period}",
+    "colour": "A NIGHT COSTS",
+    "size": "APARTMENTS",
+    "graph": "The numbers behind the hexagons",
+    "graph_note": "Price per night, USD. Box = the middle half; line = median; whiskers = up to {whis} × IQR; dashed line = median of the whole city. Only neighborhoods with {graph_from} apartments or more.",
+    "city": "Whole city",
+    "locator": "THE CITY",
+    "named": "With a name: those with {named} or more.",
+    "moved": "Small black dot = the real place of a hexagon that was moved.",
+    "points": "Where there are {n} apartments or fewer, only the median.",
+    "conclusion": "Each hexagon is one neighborhood: {places} of them have {min_n} apartments or more, {apartments} in all.",
+    "limits": "Only listings offered online for the dates searched: there may be more. Asking prices from Airbnb pages gathered by hand, not bookings. One value per listing (its median). A hexagon may be moved a little so that it does not cover another. {off} apartments have no neighborhood on the map and count only for the city.",
+    "few": "{few} more are in neighborhoods with fewer than {min_n}, which are not drawn."
+  },
+  "output": {"stem": "poster_{city}_{period}_story"}
+}

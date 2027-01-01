@@ -1,0 +1,15 @@
+# The malls drawn on What's Downstairs, with the number of stores in their own directory. They are not in the table: the dots are
+# Overture, the diamond is the directory. Used also by scripts/poster_on_foot.py. To add a mall, write it here: no code changes.
+#   stores     how many the directory lists (null = no directory: only the name is drawn)
+#   has        kinds of place, as the columns of downstairs.yaml, that the directory lists
+#   middle_of  exact names in Overture; the mall goes in the middle of those less than 400 m from its pin (at least 3)
+TGU:
+  Multiplaza:
+    stores: 197
+    directory: https://multiplaza.com/tegucigalpa/tiendas
+    read_on: "2026-12-29"
+    how_counted: "151 on the page of stores and 46 on the page of restaurants; kiosks and ATMs count"
+    has: [Restaurants, "Coffee & bakery", "Food shops", Pharmacies]
+    lat: 14.088537
+    lon: -87.184246
+    source: "Overture 2026-12-16.0: Multiplaza, 87969065-5963-4297-b355-23507b46456a"

@@ -1,0 +1,27 @@
+{
+  "_about": "Config for scripts/poster_lures.py: what hosts promise in the titles, by neighborhood. The words come only from the attractors catalog. GIS, style and signature come from poster_map.json.",
+  "config_version": "1.0.0",
+  "poster_config": "config/poster_map.json",
+  "type": "Apartment",
+  "skip_months": [],
+  "min_listings": 10,
+  "min_promise": 3,
+  "_min_promise": "a neighborhood takes the colour of its most common promise only if this many apartments make it",
+  "top_lures": 10,
+  "small_maps": 4,
+  "leave_out": [],
+  "_leave_out": "names of the catalog not to show, exactly as written there",
+  "kinds": {
+    "attractor": {"color": "#a65f3e", "label": "a place nearby"},
+    "amenity": {"color": "#6d907c", "label": "something the home has"},
+    "wording": {"color": "#bd7389", "label": "a sweet word"}
+  },
+  "labels": {
+    "title": "Sweet Talk: What Hosts Promise in Tegucigalpa",
+    "subtitle": "The words in the titles of {n:,} Airbnb apartments, {period}",
+    "how_to_read": "Colour on the map = the kind of promise each neighborhood makes most. The numbers match the table.",
+    "table": "How many in 100 apartments use each promise",
+    "limits": "Only listings offered online for the dates searched: there may be more. What hosts write in the title, not what the home has or how far it is. A title can make several promises. Titles only: descriptions were not read."
+  },
+  "output": {"stem": "poster_{city}_{period}_lures"}
+}

@@ -1,0 +1,27 @@
+# Settings of scripts/poster_on_foot.py: for each building, is there at least one place of each kind within reach? Yes or no, no ranking.
+# A yes comes from the places of What's Downstairs, from the directory of a mall within reach, or from a person.
+# What nobody has found yet is written in the file of checks, with hints, for a person to answer.
+kinds: ["Food shops", Pharmacies, Restaurants, "Coffee & bakery", "Health care", Laundry, Gyms]     # columns of downstairs.yaml, in this order
+checks: catalogs/on_foot_check_{city}.csv
+hints: 3                      # how many places with low confidence are written beside each question
+texts:
+  en:
+    title: "Everything You Need, on Foot"
+    subtitle: "What a guest can reach by walking from {n} Airbnb buildings in Tegucigalpa, up to {far} m along the streets"
+    "yes": "There is at least one"
+    "no": "None: someone went to check"
+    ask: "Not found yet, to be checked"
+    mall: "Mall within reach"
+    order: "The buildings are in alphabetical order: this is not a ranking."
+    how: "A yes comes from the digital presence of businesses (Overture Maps), from the directory of a mall within reach, or from a person who knows the place. Businesses may have closed."
+    care: "Distances follow the streets for cars; stairs and footbridges are not included, so a walk can be shorter. It does not measure slope, sidewalks, traffic or safety: always take precautions and plan ahead."
+  es:
+    title: "Todo lo necesario, a pie"
+    subtitle: "Lo que un huésped alcanza caminando desde {n} edificios con Airbnb en Tegucigalpa, hasta {far} m por las calles"
+    "yes": "Hay al menos uno"
+    "no": "No hay: alguien lo comprobó"
+    ask: "Aún no se encontró, falta comprobar"
+    mall: "Centro comercial cerca"
+    order: "Los edificios están en orden alfabético: no es una clasificación."
+    how: "Un sí viene de la presencia digital de los negocios (Overture Maps), del directorio de un centro comercial al alcance, o de una persona que conoce el lugar. Algún negocio puede haber cerrado."
+    care: "Las distancias siguen las calles para carros; no incluyen gradas ni puentes peatonales, así que a pie puede ser menos. No mide pendiente, aceras, tráfico ni seguridad: tome siempre precauciones y planifique con anticipación."

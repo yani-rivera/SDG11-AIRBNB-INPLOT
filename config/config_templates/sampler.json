@@ -1,0 +1,24 @@
+{
+  "title": "The City a Guest Is Shown",
+  "subtitle": "Airbnb in Tegucigalpa, Honduras, 2026. Nine posters from one year of listings gathered by hand",
+  "images": "docs/images",
+  "output": "docs/images/sampler.png",
+  "columns": 3,
+  "tallest": 0.5,
+  "width_px": 5400,
+  "logo": "",
+  "author": "Your Name · ORCID 0000-0000-0000-0000",
+  "cite": "How to cite: Your Name ({year}). The City a Guest Is Shown [poster sampler]. SDG11-AIRBNB-INPLOT, version {version}. CC BY 4.0.",
+  "note": "Only listings offered online for the dates searched: there may be more. Asking prices, not bookings. The sources are on each poster.",
+  "posters": [
+    {"file": "hexagons.png", "text": "Where are they?"},
+    {"file": "story.png", "text": "What does a night cost?"},
+    {"file": "bivariate.png", "text": "More apartments, higher prices?"},
+    {"file": "skyline_listings.png", "text": "How many in each neighborhood?"},
+    {"file": "beds.png", "text": "How much room for a night?"},
+    {"file": "petals_multiplaza.png", "text": "In which direction?"},
+    {"file": "attractors.png", "text": "What is around them?"},
+    {"file": "downstairs.png", "text": "What is within a walk?"},
+    {"file": "lures.png", "text": "What do the hosts promise?"}
+  ]
+}

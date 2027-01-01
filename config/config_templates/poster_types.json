@@ -1,0 +1,42 @@
+{
+  "_about": "Config for scripts/poster_types.py: all the kinds of places side by side. GIS, style, months, exclusions and signature come from poster_map.json; Spanish texts from config/languages/es.json, poster_types.",
+  "config_version": "1.0.0",
+  "poster_config": "config/poster_map.json",
+  "by": "type",
+  "language_section": "poster_types",
+  "types": [
+    "Apartment",
+    "House",
+    "Room",
+    "Hotel"
+  ],
+  "_types": "groups of property_type_groups.csv, 1 to 4, in this order. The others are counted in the note.",
+  "largest_hexagon_pt": 62,
+  "table_rows": 12,
+  "short_names": [
+    "Colonia ",
+    "Residencial "
+  ],
+  "size_in": [
+    24,
+    17.5
+  ],
+  "labels": {
+    "title": "Every Door in Tegucigalpa, Airbnb",
+    "subtitle": "{n} places to stay, by kind, and what a night costs, {period}",
+    "how_to_read": "One hexagon = one neighborhood. Bigger = more listings, on the same scale in every map. Colour = median price per night.",
+    "count": "{n} listings, {share} of every 100",
+    "colour": "Median price per night, USD",
+    "no_price": "fewer than {min_n}: no price",
+    "box": "What does a night cost in each kind?",
+    "box_note": "Price per night, USD. Box = the middle half; line = median; whiskers = up to {whis} × IQR. Kinds with fewer than {min_n} listings have no box.",
+    "table": "Which door does each neighborhood open?",
+    "table_note": "Number of listings, in the {rows} neighborhoods with most. Darker = a larger share of that neighborhood's listings.",
+    "size": "Listings",
+    "limits": "Only listings offered online for the dates searched: there may be more. Asking prices from Airbnb pages gathered by hand, not bookings. One value per listing (its median). The kind is the one Airbnb shows. {off} listings have no neighborhood on the map; {outside} are outside the frame. A hexagon may be moved a little so that it does not cover another.",
+    "others": "{n} listings of other kinds are not shown."
+  },
+  "output": {
+    "stem": "poster_{city}_{period}_types"
+  }
+}

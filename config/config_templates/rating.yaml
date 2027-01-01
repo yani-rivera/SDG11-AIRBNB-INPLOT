@@ -1,0 +1,33 @@
+# Settings of scripts/rate.py: a rating from 0 to 100 of what is within reach of each building.
+# Each kind of place scores the share of ordinary streets that have fewer of them. None = 0.
+weights:                      # they are divided by their sum. Inside a group, every kind counts the same
+  Eat and drink: 40
+  Daily needs: 40
+  Health care: 20
+bands: [20, 40, 60, 80]       # one dot, two dots ... five dots
+stability: {draws: 2000, seed: 7}     # how much the order changes with other weights
+prices: auto                  # auto = the table of scripts/poster_ratings.py; a path = that table; none = no prices
+price_column: median_usd_2_bed
+texts:
+  en:
+    title: "Everything Within Reach, Airbnb"
+    subtitle: "How much guests have around {n} Airbnb buildings in Tegucigalpa, from 0 to 100"
+    groups: {}
+    score: "Rating"
+    order: "Rank"
+    order_note: "with other weights"
+    price: "A night,\n2 bedrooms"
+    how: "100 = more than on any ordinary street, in every kind of place. Each kind scores the share of {streets} ordinary streets that have fewer within {far} m along the streets; none scores 0. Weights: {weights}."
+    stable: "Rank = the positions the building would take with other weights (90 of every 100 tries). If they overlap, don't say that one is better than the other."
+    care: "It counts the digital presence of businesses (Overture Maps), not every business in the area. It does not measure slope, sidewalks, traffic or safety: always take precautions and plan ahead."
+  es:
+    title: "Todo al alcance, Airbnb"
+    subtitle: "Cuánto tienen los huéspedes alrededor de {n} edificios con Airbnb en Tegucigalpa, de 0 a 100"
+    groups: {Eat and drink: Comer y beber, Daily needs: Día a día, Health care: Salud}
+    score: "Puntaje"
+    order: "Puesto"
+    order_note: "con otros pesos"
+    price: "Una noche,\n2 dormitorios"
+    how: "100 = más que en cualquier calle común, en todos los tipos de lugar. Cada tipo vale la parte de {streets} calles comunes que tienen menos a {far} m por las calles; ninguno vale 0. Pesos: {weights}."
+    stable: "Puesto = las posiciones que ocuparía el edificio con otros pesos (90 de cada 100 intentos). Si se cruzan, no se puede decir que uno es mejor que otro."
+    care: "Cuenta la presencia digital de los negocios (Overture Maps), no todos los de la zona. No mide pendiente, aceras, tráfico ni seguridad: tome siempre precauciones y planifique con anticipación."
