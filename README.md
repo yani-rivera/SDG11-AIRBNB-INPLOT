@@ -12,7 +12,7 @@ Nine of the posters, in one sheet. Click on it to see it larger. The table says 
 
 <!-- gallery: written by scripts/make_gallery.py -->
 
-[![The City a Guest Is Shown: 9 posters](docs/images/sampler.png)](docs/images/sampler.png)
+[![The City a Guest Is Shown: 9 posters](sampler.png)](sampler.png)
 
 | Poster | What it answers | Command |
 |---|---|---|
