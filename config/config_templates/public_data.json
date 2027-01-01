@@ -1,0 +1,32 @@
+{
+  "_about": "Config for scripts/export_public_data.py: the tables that are published, with totals and medians only.",
+  "config_version": "1.0.0",
+  "input": "data/input/{city}",
+  "output": "output/public_data/{city}_{year}",
+  "city": "TGU",
+  "place": "Your city, your country",
+  "year": "2026",
+  "main_type": "Apartment",
+  "types": [
+    "Apartment",
+    "House",
+    "Room",
+    "Hotel"
+  ],
+  "other_type": "Other or not clear",
+  "no_uid": "NO_UID",
+  "min_for_price": 5,
+  "_min_for_price": "with fewer listings there is no price, only the number",
+  "min_for_quartiles": 10,
+  "_min_for_quartiles": "with fewer, the quartiles would be the prices of one or two listings",
+  "min_to_name_building": 5,
+  "_min_to_name_building": "buildings with fewer are together in one row, without names",
+  "min_for_promises": 10,
+  "title": "Airbnb in your city, 2026: apartments and asking prices by neighborhood and building",
+  "author": "Your Name",
+  "orcid": "0000-0000-0000-0000",
+  "license": "CC BY 4.0",
+  "expected": {
+    "_about": "the numbers written in your text, e.g. \"Apartment\": 1370 or \"2026_01\": 272; the script says which ones are not the same"
+  }
+}

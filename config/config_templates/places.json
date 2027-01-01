@@ -4,6 +4,6 @@
   "_written_for": "the titles and texts of the configs say this city; on a poster of another city, its name takes the place of this one",
   "cities": {
     "TGU": {"city": "Tegucigalpa", "country": "Honduras"},
-    "SPS": {"city": "San Pedro Sula", "country": "Honduras"}
+    "XYZ": {"city": "Your city", "country": "Your country"}
   }
 }

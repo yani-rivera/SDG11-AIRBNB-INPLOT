@@ -3,6 +3,7 @@
   "subtitle": "Airbnb in Tegucigalpa, Honduras, 2026. Nine posters from one year of listings gathered by hand",
   "images": "docs/images",
   "output": "docs/images/sampler.png",
+  "readme": true,
   "columns": 3,
   "tallest": 0.5,
   "width_px": 5400,
